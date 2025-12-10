@@ -1,0 +1,161 @@
+.gradient-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+  
+  .gradient-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    color: white !important;
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+  
+  .gradient-btn:active {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+  }
+  
+  .gradient-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .gradient-btn:hover::before {
+    left: 100%;
+  }
+  
+  .gradient-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .gradient-btn:hover::after {
+    opacity: 1;
+  }
+
+  /* Dark mode support */
+  .dark .gradient-btn {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(74, 85, 104, 0.4);
+  }
+  
+  .dark .gradient-btn:hover {
+    color: #e2e8f0 !important;
+    box-shadow: 0 15px 35px rgba(74, 85, 104, 0.6);
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+  }
+  
+  .dark .gradient-btn:active {
+    box-shadow: 0 8px 20px rgba(74, 85, 104, 0.5);
+  }
+  
+  .dark .gradient-btn::after {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  /* Media Query for Mobile Layouts */
+  /* This targets screens up to 768px wide, which is a common breakpoint for tablets/phones */
+  @media (max-width: 768px) {
+    .gradient-btn {
+      padding: 0.8rem 1.5rem; /* Decreased padding for smaller screens */
+      font-size: 0.95rem;    /* Slightly smaller font size */
+      /* You might also consider adjusting: */
+      /* border-radius: 6px; */ /* If you want slightly smaller rounded corners */
+    }
+  }
+
+  /* Optional: Further optimize for very small screens (e.g., narrow phones) */
+  @media (max-width: 480px) {
+    .gradient-btn {
+      padding: 0.7rem 1.2rem; /* Even smaller padding for very narrow screens */
+      font-size: 0.9rem;     /* Even smaller font size */
+    }
+  }
+
+  /* Secondary Button Style - Green Gradient */
+  .gradient-btn-secondary {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+  }
+  
+  .gradient-btn-secondary:hover {
+    background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);
+    box-shadow: 0 15px 35px rgba(72, 187, 120, 0.6);
+  }
+  
+  .gradient-btn-secondary:active {
+    box-shadow: 0 8px 20px rgba(72, 187, 120, 0.5);
+  }
+  
+  .gradient-btn-secondary::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  }
+  
+  .gradient-btn-secondary::after {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  }
+
+  /* Dark mode support for secondary button */
+  .dark .gradient-btn-secondary {
+    background: linear-gradient(135deg, #2d5016 0%, #22543d 100%);
+    box-shadow: 0 4px 15px rgba(45, 80, 22, 0.4);
+  }
+  
+  .dark .gradient-btn-secondary:hover {
+    background: linear-gradient(135deg, #22543d 0%, #2d5016 100%);
+    box-shadow: 0 15px 35px rgba(45, 80, 22, 0.6);
+  }
+  
+  .dark .gradient-btn-secondary:active {
+    box-shadow: 0 8px 20px rgba(45, 80, 22, 0.5);
+  }
+  
+  .dark .gradient-btn-secondary::after {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  /* Primary Button Style - Purple Gradient (explicit class for clarity) */
+  .gradient-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+  
+  .gradient-btn-primary:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+  }
+  
+  .dark .gradient-btn-primary {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    box-shadow: 0 4px 15px rgba(74, 85, 104, 0.4);
+  }
+  
+  .dark .gradient-btn-primary:hover {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    box-shadow: 0 15px 35px rgba(74, 85, 104, 0.6);
+  }

@@ -1,0 +1,10 @@
+<svg width="300" height="80" xmlns="http://www.w3.org/2000/svg">
+  <text x="10" y="55" font-family="Arial, sans-serif"
+        font-weight="bold" font-size="40" fill="#0056B3">
+    FR
+  </text>
+  <text x="80" y="55" font-family="Arial, sans-serif"
+        font-size="32" fill="#333333">
+    Faisal Ride
+  </text>
+</svg>

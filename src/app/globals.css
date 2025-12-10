@@ -1,0 +1,662 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+::selection {
+  background-color: gray; /* Change to your desired background color */
+  color: white; /* Optional: Change the text color */
+}
+
+/* For older browsers (Firefox) */
+::-moz-selection {
+  background-color: gray;
+  color: white;
+}
+:root {
+  --background: #56687a;
+  --foreground: #1e293b;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  /* Improve mobile scrolling */
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+}
+
+/* Ensure proper scrolling on mobile */
+html {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+}
+
+/* Fix for mobile viewport height issues */
+@supports (-webkit-touch-callout: none) {
+  .mobile-safe-height {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Additional mobile scrolling improvements */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal scroll on mobile */
+@media (max-width: 768px) {
+  body, html {
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Ensure main content can scroll properly */
+  #main-data {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Fix for iOS Safari viewport issues */
+  .ios-scroll-fix {
+    height: 100vh;
+    height: -webkit-fill-available;
+  }
+  
+  /* Ensure touch events work properly */
+  * {
+    touch-action: manipulation;
+  }
+  
+  /* Fix for sticky elements that might interfere with scroll */
+  .sticky-element {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+/* Additional fixes for mobile scrolling */
+@media (max-width: 768px) {
+  /* Prevent zoom on double tap */
+  * {
+    touch-action: manipulation;
+  }
+  
+  /* Ensure smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Fix for content that might be cut off */
+  .mobile-content {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+}
+
+
+
+.swiper-slide-active {
+  .carousal-item {
+    justify-content: center;
+  }
+}
+
+.swiper-slide-prev {
+  .carousal-item {
+    justify-content: flex-end;
+  
+  }
+}
+
+.swiper-slide-next {
+  .carousal-item {
+    justify-content: flex-start;
+  
+  }
+}
+.carousal-sale-item {
+  transition: right 0.5s ease-in;
+}
+.swiper-slide-active {
+  position: relative;
+  .carousal-sale-item {
+    position: relative;
+    right: -80px;
+  }
+}
+
+.swiper-slide-prev {
+  position: relative;
+  .carousal-sale-item {
+    position: relative;
+    right: -160px;
+    
+  }
+}
+
+.swiper-slide-next {
+  position: relative;
+  .carousal-sale-item {
+    position: relative;
+    right: 0px;
+   
+  }
+}
+
+
+.images-gallery {
+  direction: ltr !important;
+  .swiper-horizontal
+    > .swiper-pagination-bullets.swiper-pagination-bullets-dynamic,
+  .swiper-pagination-horizontal.swiper-pagination-bullets.swiper-pagination-bullets-dynamic {
+    overflow: visible;
+    width: 100% !important;
+    display: flex;
+    margin: unset;
+    gap: 4px;
+    left: unset;
+    align-items: center;
+    justify-content: center;
+    transform: unset;
+    > span {
+      position: unset !important;
+    }
+  }
+  .swiper-pagination-fraction,
+  .swiper-pagination-custom,
+  .swiper-horizontal > .swiper-pagination-bullets,
+  .swiper-pagination-bullets.swiper-pagination-horizontal {
+    bottom: -16px !important;
+  }
+  .mySwiper .swiper-pagination-bullet {
+    top: unset !important;
+    background-color: rgba(217, 217, 217, 1); /* Yellow dots */
+    width: 6px !important;
+    height: 6px !important;
+    transform: unset;
+    opacity: 1;
+    border-radius: 50%;
+  }
+  .swiper-slide.swiper-slide-visible.swiper-slide-prev {
+    top: unset !important;
+    transform: unset !important;
+    margin-right: 8px;
+  }
+  .swiper-slide.swiper-slide-visible.swiper-slide-next {
+    top: unset !important;
+    transform: unset !important;
+    margin-left: 8px;
+  }
+  .mySwiper .swiper-pagination-bullet-active {
+    background-color: rgba(253, 65, 70, 1); /* Brighter yellow for active dot */
+    width: 9px !important;
+    height: 9px !important;
+    opacity: 1;
+  }
+  .sticky-button {
+    position: fixed !important;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    width: 300px !important;
+  }
+
+  .swiper {
+    overflow: visible;
+    width: 100%;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 75% !important;
+
+  }
+
+  .mySwiper2 .swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 100% !important;
+  }
+
+  .mySwiper3 .swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 50% !important;
+    transform: unset;
+  }
+  .mySwiper3 {
+    .swiper-wrapper {
+      transform: unset;
+    }
+  }
+  .mySwiper2 {
+    .swiper-wrapper {
+      transform: unset;
+    }
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+  }
+
+  .grid-container {
+    display: grid;
+    gap: 16px; /* Adjust the gap between grid items as needed */
+
+    --num-columns: 1;
+    --num-rows: 1;
+
+    &.length-2 {
+      --num-columns: 2;
+      --num-rows: 1;
+    }
+
+    &.length-3 {
+      --num-columns: 2;
+      --num-rows: 2;
+    }
+
+    &.length-4 {
+      --num-columns: 3;
+      --num-rows: 2;
+    }
+
+    &.length-5 {
+      --num-columns: 3;
+      --num-rows: 2;
+    }
+
+    grid-template-columns: repeat(var(--num-columns), 1fr);
+    grid-template-rows: repeat(var(--num-rows), 1fr);
+  }
+
+  .grid-item {
+    /* Add styling for grid items */
+    padding: 16px;
+    border: 1px solid #ccc;
+  }
+
+  .images__row {
+    --bs-gutter-x: 0.5rem !important;
+    max-height: 258px;
+    .half__height {
+      max-height: 125px;
+      margin-top: 8px;
+      > img {
+        height: 125px !important;
+      }
+    }
+    .full__height {
+      max-height: 258px;
+      margin-top: 8px;
+      > img {
+        height: 258px !important;
+      }
+    }
+  }
+}
+
+
+
+/* loader styles */
+.dot-pulse {
+  position: relative;
+  left: -9999px;
+  width: 6px;
+  height: 6px;
+  border-radius: 5px;
+  background-color: #55535e;
+  color: #55535e;
+  /* box-shadow: 9999px 0 0 -5px; */
+  animation: dot-pulse 1.5s infinite linear;
+  animation-delay: 0.25s;
+}
+
+.dot-pulse::before,
+.dot-pulse::after {
+  content: '';
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 5px;
+  background-color: #55535e;
+  color: #55535e;
+}
+
+.dot-pulse::before {
+  box-shadow: 9984px 0 0 -5px;
+  animation: dot-pulse-before 1.5s infinite linear;
+  animation-delay: 0s;
+}
+
+.dot-pulse::after {
+  box-shadow: 10014px 0 0 -5px;
+  animation: dot-pulse-after 1.5s infinite linear;
+  animation-delay: 0.5s;
+}
+
+@keyframes dot-pulse-before {
+  0% {
+    box-shadow: 9984px 0 0 -5px;
+  }
+
+  30% {
+    box-shadow: 9984px 0 0 2px;
+  }
+
+  60%,
+  100% {
+    box-shadow: 9984px 0 0 -5px;
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    box-shadow: 9999px 0 0 -5px;
+  }
+
+  30% {
+    box-shadow: 9999px 0 0 2px;
+  }
+
+  60%,
+  100% {
+    box-shadow: 9999px 0 0 -5px;
+  }
+}
+
+@keyframes dot-pulse-after {
+  0% {
+    box-shadow: 10014px 0 0 -5px;
+  }
+
+  30% {
+    box-shadow: 10014px 0 0 2px;
+  }
+
+  60%,
+  100% {
+    box-shadow: 10014px 0 0 -5px;
+  }
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.step:last-child {
+  border-bottom: none;
+}
+
+.step-title {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.step-description {
+  font-size: 14px;
+  color: #666;
+}
+
+.step-divider {
+  height: 1px;
+  background-color: #ddd;
+  margin: 20px 0;
+}
+
+.step.active {
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.step.active .step-title {
+  color: #333;
+}
+
+.step.active .step-description {
+  color: #666;
+}
+
+.stepTitle{
+  border: 1px solid lightgray;
+  /* padding: 8px; */
+  border-radius: 50%;
+  background-color: white;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-container{
+  margin-left: -48px;
+}
+
+
+
+        .attention-button {
+            /* padding: 1rem 2.5rem; */
+            /* font-size: 1.1rem; */
+            /* font-weight: 600; */
+            border: none;
+            /* border-radius: 12px; */
+            cursor: pointer;
+            /* color: white; */
+            /* background-color: #4CAF50;  */
+            /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); */
+            transition: all 0.3s ease;
+            /* position: relative; */
+            /* overflow: hidden; */
+            /* text-transform: uppercase; */
+            /* letter-spacing: 0.05em; */
+            /* outline: none; */
+        }
+
+        .attention-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Pulse Animation --- */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(130, 120, 115, 0.7); /* Green pulse */
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(42, 88, 44, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(158, 72, 148, 0);
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 4s infinite cubic-bezier(0.66, 0, 0, 1);
+            /* animation-delay: 2s; */
+        }
+
+        /* --- Shake Animation --- */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.8s cubic-bezier(.36,.07,.19,.97) both infinite;
+            background-color: #FFC107; /* Amber */
+        }
+
+        /* --- Bounce Animation --- */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+            animation-delay: 1s, 8s;
+            background-color: #2196F3; /* Blue */
+        }
+
+        /* --- Shine Effect (Overlay for extra flair) --- */
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: skewX(-20deg);
+            transition: all 0.5s;
+        }
+
+        .attention-button:hover .shine-effect::before {
+            left: 125%;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .button-container {
+                flex-direction: column; /* Stack buttons vertically on small screens */
+                gap: 1.5rem;
+            }
+            .attention-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+                width: 80%; /* Make buttons take more width */
+                max-width: 300px; /* Max width to prevent them from being too wide */
+            }
+        }
+
+
+.animate-glow {
+  animation: animate-glow 1.5s infinite alternate;
+}
+        @keyframes animate-glow {
+  0% {
+    box-shadow: 0 0 5px gray;
+  }
+  50% {
+    box-shadow: 0 0 20px red;
+  }
+  100% {
+    box-shadow: 0 0 5px gray;
+  }
+}
+
+.highlight {
+  background: yellow;
+  font-weight: bold;
+}
+.pac-container {
+  z-index: 2000 !important;
+  pointer-events: auto !important;
+}
+
+.pac-item {
+  cursor: pointer;
+}
+
+/* Global Skeleton Fix - Prevents dimension changes during shimmer */
+/* Target all Chakra UI skeleton components */
+[data-skeleton],
+.chakra-skeleton,
+[class*="chakra-skeleton"],
+[class*="skeleton"] {
+  animation: none !important;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-shimmer 1.5s infinite !important;
+  border-radius: inherit !important;
+}
+
+/* Dark mode support for all skeleton components */
+.dark [data-skeleton],
+.dark .chakra-skeleton,
+.dark [class*="chakra-skeleton"],
+.dark [class*="skeleton"] {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* Specific targeting for Chakra UI Skeleton components */
+.chakra-skeleton__text,
+.chakra-skeleton__circle,
+.chakra-skeleton__rect {
+  animation: none !important;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-shimmer 1.5s infinite !important;
+}
+
+.dark .chakra-skeleton__text,
+.dark .chakra-skeleton__circle,
+.dark .chakra-skeleton__rect {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+@keyframes skeleton-shimmer {
+  0% { 
+    background-position: -200% 0; 
+  }
+  100% { 
+    background-position: 200% 0; 
+  }
+}
+
+/* 404 Page Animations */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-20px); 
+  }
+}

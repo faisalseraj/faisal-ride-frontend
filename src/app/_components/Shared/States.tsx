@@ -1,0 +1,140 @@
+'use client';
+
+import { Box } from '@chakra-ui/react';
+import dynamic from 'next/dynamic';
+
+// Dynamic imports for better performance
+const SelectAsync = dynamic(() => import('@/components/Inputs/SelectInput').then(mod => ({ default: mod.SelectAsync })), {
+  loading: () => (
+    <Box h="40px" w="200px" bg="gray.100" borderRadius="md" />
+  ),
+  ssr: false
+});
+
+const optionsV2 = [
+  { value: 'Alabama-AL', label: 'Alabama - AL' },
+  { value: 'Alaska-AK', label: 'Alaska - AK' },
+  { value: 'American Samoa-AS', label: 'American Samoa - AS' },
+  { value: 'Arizona-AZ', label: 'Arizona - AZ' },
+  { value: 'Arkansas-AR', label: 'Arkansas - AR' },
+  { value: 'California-CA', label: 'California - CA' },
+  { value: 'Colorado-CO', label: 'Colorado - CO' },
+  { value: 'Connecticut-CT', label: 'Connecticut - CT' },
+  { value: 'Delaware-DE', label: 'Delaware - DE' },
+  { value: 'District of Columbia-DC', label: 'District of Columbia - DC' },
+  { value: 'Florida-FL', label: 'Florida - FL' },
+  { value: 'Georgia-GA', label: 'Georgia - GA' },
+  { value: 'Guam-GU', label: 'Guam - GU' },
+  { value: 'Hawaii-HI', label: 'Hawaii - HI' },
+  { value: 'Idaho-ID', label: 'Idaho - ID' },
+  { value: 'Illinois-IL', label: 'Illinois - IL' },
+  { value: 'Indiana-IN', label: 'Indiana - IN' },
+  { value: 'Iowa-IA', label: 'Iowa - IA' },
+  { value: 'Kansas-KS', label: 'Kansas - KS' },
+  { value: 'Kentucky-KY', label: 'Kentucky - KY' },
+  { value: 'Louisiana-LA', label: 'Louisiana - LA' },
+  { value: 'Maine-ME', label: 'Maine - ME' },
+  { value: 'Maryland-MD', label: 'Maryland - MD' },
+  { value: 'Massachusetts-MA', label: 'Massachusetts - MA' },
+  { value: 'Michigan-MI', label: 'Michigan - MI' },
+  { value: 'Minnesota-MN', label: 'Minnesota - MN' },
+  { value: 'Mississippi-MS', label: 'Mississippi - MS' },
+  { value: 'Missouri-MO', label: 'Missouri - MO' },
+  { value: 'Montana-MT', label: 'Montana - MT' },
+  { value: 'Nebraska-NE', label: 'Nebraska - NE' },
+  { value: 'Nevada-NV', label: 'Nevada - NV' },
+  { value: 'New Hampshire-NH', label: 'New Hampshire - NH' },
+  { value: 'New Jersey-NJ', label: 'New Jersey - NJ' },
+  { value: 'New Mexico-NM', label: 'New Mexico - NM' },
+  { value: 'New York-NY', label: 'New York - NY' },
+  { value: 'North Carolina-NC', label: 'North Carolina - NC' },
+  { value: 'North Dakota-ND', label: 'North Dakota - ND' },
+  { value: 'Northern Mariana Islands-MP', label: 'Northern Mariana Islands - MP' },
+  { value: 'Ohio-OH', label: 'Ohio - OH' },
+  { value: 'Oklahoma-OK', label: 'Oklahoma - OK' },
+  { value: 'Oregon-OR', label: 'Oregon - OR' },
+  { value: 'Pennsylvania-PA', label: 'Pennsylvania - PA' },
+  { value: 'Puerto Rico-PR', label: 'Puerto Rico - PR' },
+  { value: 'Rhode Island-RI', label: 'Rhode Island - RI' },
+  { value: 'South Carolina-SC', label: 'South Carolina - SC' },
+  { value: 'South Dakota-SD', label: 'South Dakota - SD' },
+  { value: 'Tennessee-TN', label: 'Tennessee - TN' },
+  { value: 'Texas-TX', label: 'Texas - TX' },
+  { value: 'Utah-UT', label: 'Utah - UT' },
+  { value: 'Vermont-VT', label: 'Vermont - VT' },
+  { value: 'Virgin Islands-VI', label: 'Virgin Islands - VI' },
+  { value: 'Virginia-VA', label: 'Virginia - VA' },
+  { value: 'Washington-WA', label: 'Washington - WA' },
+  { value: 'West Virginia-WV', label: 'West Virginia - WV' },
+  { value: 'Wisconsin-WI', label: 'Wisconsin - WI' },
+  { value: 'Wyoming-WY', label: 'Wyoming - WY' },
+];
+
+const options = [
+  { value: 'AL', label: 'Alabama - AL' },
+  { value: 'AK', label: 'Alaska - AK' },
+  { value: 'AS', label: 'American Samoa - AS' },
+  { value: 'AZ', label: 'Arizona - AZ' },
+  { value: 'AR', label: 'Arkansas - AR' },
+  { value: 'CA', label: 'California - CA' },
+  { value: 'CO', label: 'Colorado - CO' },
+  { value: 'CT', label: 'Connecticut - CT' },
+  { value: 'DE', label: 'Delaware - DE' },
+  { value: 'DC', label: 'District of Columbia - DC' },
+  { value: 'FL', label: 'Florida - FL' },
+  { value: 'GA', label: 'Georgia - GA' },
+  { value: 'GU', label: 'Guam - GU' },
+  { value: 'HI', label: 'Hawaii - HI' },
+  { value: 'ID', label: 'Idaho - ID' },
+  { value: 'IL', label: 'Illinois - IL' },
+  { value: 'IN', label: 'Indiana - IN' },
+  { value: 'IA', label: 'Iowa - IA' },
+  { value: 'KS', label: 'Kansas - KS' },
+  { value: 'KY', label: 'Kentucky - KY' },
+  { value: 'LA', label: 'Louisiana - LA' },
+  { value: 'ME', label: 'Maine - ME' },
+  { value: 'MD', label: 'Maryland - MD' },
+  { value: 'MA', label: 'Massachusetts - MA' },
+  { value: 'MI', label: 'Michigan - MI' },
+  { value: 'MN', label: 'Minnesota - MN' },
+  { value: 'MS', label: 'Mississippi - MS' },
+  { value: 'MO', label: 'Missouri - MO' },
+  { value: 'MT', label: 'Montana - MT' },
+  { value: 'NE', label: 'Nebraska - NE' },
+  { value: 'NV', label: 'Nevada - NV' },
+  { value: 'NH', label: 'New Hampshire - NH' },
+  { value: 'NJ', label: 'New Jersey - NJ' },
+  { value: 'NM', label: 'New Mexico - NM' },
+  { value: 'NY', label: 'New York - NY' },
+  { value: 'NC', label: 'North Carolina - NC' },
+  { value: 'ND', label: 'North Dakota - ND' },
+  { value: 'MP', label: 'Northern Mariana Islands - MP' },
+  { value: 'OH', label: 'Ohio - OH' },
+  { value: 'OK', label: 'Oklahoma - OK' },
+  { value: 'OR', label: 'Oregon - OR' },
+  { value: 'PA', label: 'Pennsylvania - PA' },
+  { value: 'PR', label: 'Puerto Rico - PR' },
+  { value: 'RI', label: 'Rhode Island - RI' },
+  { value: 'SC', label: 'South Carolina - SC' },
+  { value: 'SD', label: 'South Dakota - SD' },
+  { value: 'TN', label: 'Tennessee - TN' },
+  { value: 'TX', label: 'Texas - TX' },
+  { value: 'UT', label: 'Utah - UT' },
+  { value: 'VT', label: 'Vermont - VT' },
+  { value: 'VI', label: 'Virgin Islands - VI' },
+  { value: 'VA', label: 'Virginia - VA' },
+  { value: 'WA', label: 'Washington - WA' },
+  { value: 'WV', label: 'West Virginia - WV' },
+  { value: 'WI', label: 'Wisconsin - WI' },
+  { value: 'WY', label: 'Wyoming - WY' },
+];
+export const States = ({ onChange, ...rest }: any) => {
+  const promiseOptions = async (search: string) => {
+    return new Promise((resolve) => {
+      const filteredOptions = search ? options.filter((d) => d.label.toLowerCase().includes(search.toLowerCase())) : options;
+      setTimeout(() => resolve(filteredOptions), 200);
+    });
+  };
+
+  return <SelectAsync options={promiseOptions} onChange={onChange} {...rest} />;
+};
