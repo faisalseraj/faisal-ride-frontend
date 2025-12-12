@@ -1,0 +1,19 @@
+input[type='date'] {
+  position: relative;
+  color-scheme: light; /* Ensures icon stays consistent */
+  padding-right: 2.5rem;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  // background: url('your-custom-icon.svg') no-repeat center;
+  background-size: 1rem 1rem;
+  color: red;
+  opacity: 1;
+  cursor: pointer;
+  filter: invert(0.5) sepia(1) saturate(10) hue-rotate(180deg); /* icon color tweak */
+}
+
+input[type='date']::-webkit-inner-spin-button,
+input[type='date']::-webkit-clear-button {
+  display: none;
+}

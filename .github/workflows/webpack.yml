@@ -1,0 +1,210 @@
+name: Build & Deploy (Test & Dev)
+
+on:
+  push:
+    branches: [ test, dev ]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '22.x'
+
+jobs:
+  verify_secrets:
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - name: Verify required secrets
+        run: |
+          REQUIRED=(
+            NEXT_PUBLIC_API_URL
+            NEXT_PUBLIC_FRONTEND_URL
+            NEXT_PUBLIC_API_KEY
+            NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+            NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY
+            NEXT_PUBLIC_SERVER_TYPE
+            NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+            NEXT_PUBLIC_CUSTOM_OCR_URL
+            NEXT_PUBLIC_VAPID_PUBLIC_KEY
+            NEXT_PUBLIC_SOCKET_URL
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+            HOST
+            USERNAME
+            SSH_PRIVATE_KEY
+          )
+          MISSING=0
+          for key in "${REQUIRED[@]}"; do
+            if [ -z "${!key}" ]; then
+              echo "::error::$key is not set!"
+              MISSING=1
+            else
+              echo "$key is set."
+            fi
+          done
+          if [ "$MISSING" = "1" ]; then exit 1; fi
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_FRONTEND_URL: ${{ secrets.NEXT_PUBLIC_FRONTEND_URL }}
+          NEXT_PUBLIC_API_KEY: ${{ secrets.NEXT_PUBLIC_API_KEY }}
+          NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+          NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY: ${{ secrets.NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY }}
+          NEXT_PUBLIC_SERVER_TYPE: ${{ secrets.NEXT_PUBLIC_SERVER_TYPE }}
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_CUSTOM_OCR_URL: ${{ secrets.NEXT_PUBLIC_CUSTOM_OCR_URL }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+          NEXT_PUBLIC_SOCKET_URL: ${{ secrets.NEXT_PUBLIC_SOCKET_URL }}
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+
+  build_frontend:
+    needs: verify_secrets
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/dev' && 'dev' || 'test' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Create frontend .env.local
+        run: |
+          cat > .env.local <<EOF
+          NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_FRONTEND_URL=${{ secrets.NEXT_PUBLIC_FRONTEND_URL }}
+          NEXT_PUBLIC_API_KEY=${{ secrets.NEXT_PUBLIC_API_KEY }}
+          NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+          NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY=${{ secrets.NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY }}
+          NEXT_PUBLIC_SERVER_TYPE=${{ secrets.NEXT_PUBLIC_SERVER_TYPE }}
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_CUSTOM_OCR_URL=${{ secrets.NEXT_PUBLIC_CUSTOM_OCR_URL }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY=${{ secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+          NEXT_PUBLIC_SOCKET_URL=${{ secrets.NEXT_PUBLIC_SOCKET_URL }}
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          EOF
+
+      - run: npm i -g yarn pm2
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+
+  deploy_test:
+    if: github.ref == 'refs/heads/test'
+    needs: build_frontend
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - name: Deploy Frontend via SSH
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+            cd ~/hit-parking-manager || mkdir -p ~/hit-parking-manager && cd ~/hit-parking-manager
+
+            if [ -d hit-parking-manager-frontend ]; then
+              cd hit-parking-manager-frontend
+              # Stash any local changes to avoid merge conflicts
+              git add .
+              git stash
+              git checkout test
+              git pull origin test
+            else
+              git clone git@github.com:hit-parking-manager/hit-parking-manager-frontend.git
+              cd hit-parking-manager-frontend
+              git checkout test
+            fi
+
+            # Write .env.local
+            cat > .env.local <<EOF
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_FRONTEND_URL=${{ secrets.NEXT_PUBLIC_FRONTEND_URL }}
+            NEXT_PUBLIC_API_KEY=${{ secrets.NEXT_PUBLIC_API_KEY }}
+            NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+            NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY=${{ secrets.NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY }}
+            NEXT_PUBLIC_SERVER_TYPE=${{ secrets.NEXT_PUBLIC_SERVER_TYPE }}
+            NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+            NEXT_PUBLIC_CUSTOM_OCR_URL=${{ secrets.NEXT_PUBLIC_CUSTOM_OCR_URL }}
+            NEXT_PUBLIC_VAPID_PUBLIC_KEY=${{ secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+            NEXT_PUBLIC_SOCKET_URL=${{ secrets.NEXT_PUBLIC_SOCKET_URL }}
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+            
+            EOF
+
+            npm i -g yarn pm2
+            yarn install --frozen-lockfile
+            yarn build
+
+            if pm2 describe frontend-server > /dev/null; then
+              pm2 restart frontend-server
+            else
+              pm2 start yarn --name frontend-server -- start
+            fi
+            pm2 save
+
+  deploy_dev:
+    if: github.ref == 'refs/heads/dev'
+    needs: build_frontend
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Deploy Frontend via SSH
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.HOST }} # 
+          username: ${{ secrets.USERNAME }} # 
+          key: ${{ secrets.SSH_PRIVATE_KEY }} # 
+          port: 22
+          script: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+            cd ~/hit-parking-manager || mkdir -p ~/hit-parking-manager && cd ~/hit-parking-manager
+
+            if [ -d hit-parking-manager-frontend ]; then
+              cd hit-parking-manager-frontend
+              # Stash any local changes to avoid merge conflicts
+              git add .
+              git stash
+              git checkout dev
+              git pull origin dev
+            else
+              git clone git@github.com:hit-parking-manager/hit-parking-manager-frontend.git
+              cd hit-parking-manager-frontend
+              git checkout dev
+            fi
+
+            # Write .env.local
+            cat > .env.local <<EOF
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_FRONTEND_URL=${{ secrets.NEXT_PUBLIC_FRONTEND_URL }}
+            NEXT_PUBLIC_API_KEY=${{ secrets.NEXT_PUBLIC_API_KEY }}
+            NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+            NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY=${{ secrets.NEXT_PUBLIC_PASSWORD_ENCRYPT_KEY }}
+            NEXT_PUBLIC_SERVER_TYPE=${{ secrets.NEXT_PUBLIC_SERVER_TYPE }}
+            NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+            NEXT_PUBLIC_CUSTOM_OCR_URL=${{ secrets.NEXT_PUBLIC_CUSTOM_OCR_URL }}
+            NEXT_PUBLIC_VAPID_PUBLIC_KEY=${{ secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+            NEXT_PUBLIC_SOCKET_URL=${{ secrets.NEXT_PUBLIC_SOCKET_URL }}
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+            
+            EOF
+
+            npm i -g yarn pm2
+            yarn install --frozen-lockfile
+            yarn build
+
+            if pm2 describe frontend-server > /dev/null; then
+              pm2 restart frontend-server
+            else
+              pm2 start yarn --name frontend-server -- start
+            fi
+            pm2 save
