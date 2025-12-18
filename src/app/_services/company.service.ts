@@ -28,3 +28,11 @@ export const updateUserStatus = async (id: string, data: any) => {
     data,
   });
 };
+
+export const createUser = async (data: any) => {
+  return await call({
+    method: 'POST',
+    path: `v1/users`,
+    data,
+  });
+};

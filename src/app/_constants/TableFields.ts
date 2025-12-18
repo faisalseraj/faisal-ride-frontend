@@ -1,7 +1,8 @@
 // src/app/(dashboard)/jurisdictions/constants/TableFields.ts
 import { IJurisdiction } from '@/app/_services/jurisdiction.service';
+import { formatPrice } from '@/app/_utils/currency';
 
-const money = (v: number | undefined) => (typeof v === 'number' && !Number.isNaN(v) ? `$${v.toFixed(2)}` : '-');
+const money = (v: number | undefined) => (typeof v === 'number' && !Number.isNaN(v) ? formatPrice(v) : '-');
 
 export const jurisdictionFields = () => [
   {

@@ -3,19 +3,14 @@
 import { ChatMessage, ChatRoom } from '../_services/chat.service';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  useAddParticipant,
   useCreateDirectChat,
   useCreateRoom,
-  useCreateTowRequestChat,
   useDeleteMessage,
   useEditMessage,
   useMarkRoomAsRead,
-  useRemoveParticipant,
-  useRoom,
   useRoomMessages,
   useSendMessage,
-  useUnreadCount,
-  useUserRooms,
+  useUserRooms
 } from '../_hooks/useChatQueries';
 
 import { chatKeys } from '../_hooks/useChatQueries';
@@ -49,8 +44,6 @@ interface ChatContextType {
   deleteMessage: (messageId: string) => Promise<void>;
   createRoom: (roomData: any) => Promise<ChatRoom>;
   createDirectChat: (targetUserId: string) => Promise<ChatRoom>;
-  createTowRequestChat: (towRequestId: string) => Promise<ChatRoom>;
-  getTowRequestChatRoom: (towRequestId: string) => Promise<ChatRoom | null>;
   joinRoom: (roomId: string) => void;
   leaveRoom: (roomId: string) => void;
   setTyping: (isTyping: boolean) => void;
@@ -100,7 +93,6 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
   const markAsReadMutation = useMarkRoomAsRead();
   const editMessageMutation = useEditMessage();
   const deleteMessageMutation = useDeleteMessage();
-  const createTowRequestChatMutation = useCreateTowRequestChat();
 
   // Combined loading state
   const isLoading = isLoadingRooms || isLoadingMessages;
@@ -420,50 +412,8 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
     [self?.id, createDirectChatMutation]
   );
 
-  // Create tow request chat
-  const createTowRequestChat = useCallback(
-    async (towRequestId: string) => {
-      if (!self?.id) throw new Error('User not authenticated');
 
-      try {
-        // Emit socket event for real-time updates
-        if (socket) {
-          socket.emit('chatEvent', {
-            eventType: 'createTowRequestChat',
-            roomId: '', // Will be set by backend
-            userId: self.id,
-            payload: { towRequestId },
-          });
-        }
 
-        // Use React Query mutation
-        const room = await createTowRequestChatMutation.mutateAsync(towRequestId);
-        if (!room) throw new Error('Failed to create tow request chat');
-        return room;
-      } catch (err: any) {
-        setError(err.message || 'Failed to create tow request chat');
-        throw err;
-      }
-    },
-    [self?.id, socket, createTowRequestChatMutation]
-  );
-
-  // Get tow request chat room
-  const getTowRequestChatRoom = useCallback(
-    async (towRequestId: string) => {
-      if (!self?.id) throw new Error('User not authenticated');
-
-      try {
-        const { getTowRequestChatRoom: getTowRequestChatRoomService } = await import('../_services/chat.service');
-        const room = await getTowRequestChatRoomService(towRequestId);
-        return room;
-      } catch (err: any) {
-        setError(err.message || 'Failed to get tow request chat room');
-        throw err;
-      }
-    },
-    [self?.id]
-  );
 
   // Join room
   const joinRoom = useCallback(
@@ -833,8 +783,6 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
       deleteMessage,
       createRoom,
       createDirectChat,
-      createTowRequestChat,
-      getTowRequestChatRoom,
       joinRoom,
       leaveRoom,
       setTyping,
@@ -859,8 +807,6 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
       deleteMessage,
       createRoom,
       createDirectChat,
-      createTowRequestChat,
-      getTowRequestChatRoom,
       joinRoom,
       leaveRoom,
       setTyping,

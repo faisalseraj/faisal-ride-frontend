@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Button, HStack, Text, VStack } from '@chakra-ui/react';
+import { Box, HStack, Text, VStack } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 
 interface ServiceWorkerUpdateModalProps {
@@ -92,12 +93,12 @@ export function ServiceWorkerUpdateModal({ isOpen, onUpdate, onDismiss }: Servic
               variant="outline"
               onClick={onDismiss}
               flex={1}
-              colorScheme="gray"
+              colorPalette="gray"
             >
               Update Later
             </Button>
             <Button
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={onUpdate}
               flex={1}
             >

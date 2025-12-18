@@ -2,7 +2,8 @@
 
 import * as yup from 'yup';
 
-import { Box, Button, Input, Select, Stack, Text, VStack } from '@chakra-ui/react';
+import { Box, Input, Select, Stack, Text, VStack } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import DialogComponent, { MainFooter } from '@/components/Modal/DialogComponent';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useEffect, useState } from 'react';
@@ -14,6 +15,7 @@ import InputComponentControlled from '@/components/Inputs/CustomInputFieldContro
 import { SimpleSelect } from '@/components/Inputs/SelectInput';
 import { useColorModeValue } from '@/components/ui/color-mode';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { getCurrency } from '@/app/_utils/currency';
 
 const schema = yup.object({
   name: yup.string().required('Tier name is required'),
@@ -23,8 +25,8 @@ const schema = yup.object({
     .string()
     .required('Billing interval is required')
     .oneOf(['day', 'week', 'month', 'year'], 'Invalid billing interval'),
-  freeTowRequests: yup.number().required('Free tow requests is required').min(0, 'Cannot be negative'),
-  additionalTowCost: yup.number().required('Additional tow cost is required').min(0, 'Cost cannot be negative'),
+  freeRides: yup.number().required('Free rides is required').min(0, 'Cannot be negative'),
+  additionalRideCost: yup.number().required('Additional ride cost is required').min(0, 'Cost cannot be negative'),
   features: yup.array().of(yup.string()).optional(),
   isActive: yup.boolean().default(true),
 });
@@ -51,8 +53,8 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
       description: tier?.description || '',
       price: tier?.price || 0,
       billingInterval: tier?.billingInterval || 'month',
-      freeTowRequests: tier?.freeTowRequests || 0,
-      additionalTowCost: tier?.additionalTowCost || 0,
+      freeRides: tier?.freeRides || 0,
+      additionalRideCost: tier?.additionalRideCost || 0,
       features: tier?.features || [],
       isActive: tier?.isActive ?? true,
     },
@@ -68,8 +70,8 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
         description: tier.description || '',
         price: tier.price || 0,
         billingInterval: tier.billingInterval || 'month',
-        freeTowRequests: tier.freeTowRequests,
-        additionalTowCost: tier.additionalTowCost,
+        freeRides: tier.freeRides,
+        additionalRideCost: tier.additionalRideCost,
         features: tier.features || [],
         isActive: tier.isActive,
       });
@@ -79,8 +81,8 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
         description: '',
         price: 0,
         billingInterval: 'month',
-        freeTowRequests: 0,
-        additionalTowCost: 0,
+        freeRides: 0,
+        additionalRideCost: 0,
         features: [],
         isActive: true,
       });
@@ -128,7 +130,7 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
 
             <Stack direction={{ base: 'column', md: 'row' }} gap={4}>
 
-                <InputComponentControlled name="price" label="Price ($)" type="number" placeholder="0.00" required />
+                <InputComponentControlled name="price" label={`Price (${getCurrency()})`} type="number" placeholder="0.00" required />
 
             </Stack>
             <Stack w='100%'>
@@ -148,12 +150,12 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
 
             <Stack direction={{ base: 'column', md: 'row' }} gap={4}>
               <Box w={'49%'}>
-                <InputComponentControlled name="freeTowRequests" label="Free Tow Requests" type="number" placeholder="0" />
+                <InputComponentControlled name="freeRides" label="Free Rides" type="number" placeholder="0" />
               </Box>
               <Box w={'49%'}>
                 <InputComponentControlled
-                  name="additionalTowCost"
-                  label="Additional Tow Cost ($)"
+                  name="additionalRideCost"
+                  label={`Additional Ride Cost (${getCurrency()})`}
                   type="number"
                   placeholder="0.00"
                   required
@@ -178,7 +180,7 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
                     }
                   }}
                 />
-                <Button onClick={handleAddFeature} size="sm" colorScheme="blue">
+                <Button onClick={handleAddFeature} size="sm" colorPalette="blue">
                   Add
                 </Button>
               </Stack>
@@ -196,7 +198,7 @@ export const AddUpdateTier = ({ isOpen, onClose, tier, isEditing, onSubmit, isLo
                     <Text color={textColor} fontSize="sm">
                       • {feature}
                     </Text>
-                    <Button size="xs" colorScheme="red" variant="ghost" onClick={() => handleRemoveFeature(index)}>
+                    <Button size="xs" colorPalette="red" variant="ghost" onClick={() => handleRemoveFeature(index)}>
                       Remove
                     </Button>
                   </Box>

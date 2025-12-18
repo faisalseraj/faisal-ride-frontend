@@ -72,7 +72,7 @@ const notificationFields = () => [
         key: 'category', 
         type: 'text',
         renderValue: (value: string) => (
-          <Badge colorScheme="blue" size="sm">
+          <Badge colorPalette="blue" size="sm">
             {value?.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
           </Badge>
         )
@@ -84,7 +84,7 @@ const notificationFields = () => [
         renderValue: (value: string) => {
           const colorScheme = value === 'urgent' ? 'red' : value === 'high' ? 'orange' : value === 'medium' ? 'blue' : 'gray';
           return (
-            <Badge colorScheme={colorScheme} size="sm">
+            <Badge colorPalette={colorScheme} size="sm">
               {value?.charAt(0).toUpperCase() + value?.slice(1)}
             </Badge>
           );
@@ -95,7 +95,7 @@ const notificationFields = () => [
         key: 'isRead', 
         type: 'text',
         renderValue: (value: boolean) => (
-          <Badge colorScheme={value ? 'green' : 'red'} size="sm">
+          <Badge colorPalette={value ? 'green' : 'red'} size="sm">
             {value ? 'Read' : 'Unread'}
           </Badge>
         )
@@ -269,13 +269,13 @@ export default function NotificationManager() {
             }}>
               Clear Filters
             </Button>
-            <Button size="sm" colorScheme="blue" onClick={() => refetch()}>
+            <Button size="sm" colorPalette="blue" onClick={() => refetch()}>
               Refresh
             </Button>
-            <Button size="sm" colorScheme="green" onClick={() => markAllAsReadMutation.mutate()}>
+            <Button size="sm" colorPalette="green" onClick={() => markAllAsReadMutation.mutate()}>
               Mark All Read
             </Button>
-            <Button size="sm" colorScheme="purple" onClick={onOpen}>
+            <Button size="sm" colorPalette="purple" onClick={onOpen}>
               Settings
             </Button>
           </HStack>
@@ -329,7 +329,7 @@ export default function NotificationManager() {
             <Button variant="ghost" onClick={onClose}>
               Cancel
             </Button>
-            <Button colorScheme="blue" onClick={onClose}>
+            <Button colorPalette="blue" onClick={onClose}>
               Save Settings
             </Button>
           </HStack>

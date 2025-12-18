@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import { Box, HStack, Spinner, Text, VStack } from '@chakra-ui/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import React, { useEffect, useState } from 'react';
-import { redirect, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 import dynamic from 'next/dynamic';
 import { routes } from '@/app/_routes/routes';
@@ -96,6 +96,7 @@ const SignIn = () => {
 
   // Theme-aware colors
   const linkColor = useColorModeValue('green.600', 'green.400');
+  const textMutedColor = useColorModeValue('gray.600', 'gray.400');
 
   const schema = yup.object({
     email: yup.string().required('Email is required').email('Please enter a valid email address').label('Email'),
@@ -201,12 +202,20 @@ const SignIn = () => {
                 >
                   Sign in
                 </ButtonComponent>
-                <HStack display={'none'} mt={8} alignItems={'center'}>
-                  <Text color="black">Don't have an account? </Text>
-                  <ButtonComponent className="floating-btn" bg="#dd7591" onClick={() => redirect(routes.app.register)}>
-                    {' '}
-                    Register
-                  </ButtonComponent>
+                <HStack mt={8} alignItems={'center'} justifyContent={'center'}>
+                  <Text color={textMutedColor}>
+                    Don't have an account?{' '}
+                  </Text>
+                  <Link href={routes.app.register} prefetch>
+                    <Text 
+                      color={linkColor} 
+                      cursor={'pointer'} 
+                      fontWeight={'600'}
+                      _hover={{ textDecoration: 'underline' }}
+                    >
+                      Sign up
+                    </Text>
+                  </Link>
                 </HStack>
               </AdminAuthScreen>
             </form>

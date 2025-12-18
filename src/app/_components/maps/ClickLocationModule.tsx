@@ -1,7 +1,5 @@
 'use client';
 
-import { AddressText, JourneyCard } from './JourneyCard';
-
 import { Box } from '@chakra-ui/react';
 import React from 'react';
 
@@ -76,7 +74,7 @@ export const ClickLocationModule = React.memo(function ClickLocationModule({
 
   return (
     <Box w="full" p={{ base: 2, md: 4 }}>
-      {onlyPickup ? (
+      {/* {onlyPickup ? (
         <Box my={4} w="full">
           <AddressText label="Pickup" value={addresses?.pickup} />
         </Box>
@@ -90,7 +88,7 @@ export const ClickLocationModule = React.memo(function ClickLocationModule({
           pickup={addresses?.pickup ?? null}
           destination={addresses?.destination ?? null}
         />
-      )}
+      )} */}
     </Box>
   );
 });

@@ -121,7 +121,7 @@ export const SubscriptionManagementCard = ({
             </Box>
           </Alert.Root>
           {/* <Button
-            colorScheme="blue"
+            colorPalette="blue"
             onClick={() => router.push('/checkout/subscription/required')}
             loading={isSubscriptionLoading}
           >
@@ -147,7 +147,7 @@ export const SubscriptionManagementCard = ({
             {/* <Button
               size="sm"
               variant="outline"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={() => router.push('/subscription-management')}
             >
               <Icon as={RefreshCw} boxSize={4} mr={2} />
@@ -156,7 +156,7 @@ export const SubscriptionManagementCard = ({
             {/* <Button
               size="sm"
               variant="outline"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={handleManageSubscription}
               loading={isSubscriptionLoading}
             >
@@ -188,7 +188,7 @@ export const SubscriptionManagementCard = ({
                 color={`${getStatusColor(subscription?.status || '')}.500`}
               />
               <Badge 
-                colorScheme={getStatusColor(subscription?.status || '')}
+                colorPalette={getStatusColor(subscription?.status || '')}
                 variant="subtle"
               >
                 {subscription?.status?.toUpperCase() || 'UNKNOWN'}

@@ -231,7 +231,7 @@ export const LandingPricing = ({ staticTiers }: LandingPricingProps) => {
                         <HStack justify="center" gap={4}>
                           <VStack gap={1}>
                             <Text fontSize="2xl" fontWeight="bold" color={headingColor}>
-                              {tier.freeTowRequests}
+                              {tier.freeRides}
                             </Text>
                             <Text color={textColor} fontSize="xs">
                               Free rides per month
@@ -242,7 +242,7 @@ export const LandingPricing = ({ staticTiers }: LandingPricingProps) => {
                           </Text>
                           <VStack gap={1}>
                             <Text fontSize="2xl" fontWeight="bold" color={headingColor}>
-                              ${tier.additionalTowCost}
+                              ${tier.additionalRideCost}
                             </Text>
                             <Text color={textColor} fontSize="xs">
                               per additional ride

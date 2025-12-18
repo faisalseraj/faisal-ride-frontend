@@ -310,7 +310,7 @@ export const SubscriptionSuccessPage = () => {
                     whileTap="tap"
                   >
                     <ButtonComponent
-                      colorScheme="blue"
+                      colorPalette="blue"
                       onClick={handleRetry}
                       leftIcon={<Icon as={RefreshCw} boxSize={4} />}
                     >
@@ -580,7 +580,7 @@ export const SubscriptionSuccessPage = () => {
                 style={{ width: '100%' }}
               >
                 <ButtonComponent
-                  colorScheme="blue"
+                  colorPalette="blue"
                   size="lg"
                   onClick={handleGoToDashboard}
                   w="full"

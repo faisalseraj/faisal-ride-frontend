@@ -19,6 +19,7 @@ import {
 } from '@chakra-ui/react';
 
 import ButtonComponent from '@/components/Buttons/Button';
+import { LandingTrips } from './LandingTrips';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useColorModeValue } from '@/components/ui/color-mode';
@@ -26,9 +27,9 @@ import { useColorModeValue } from '@/components/ui/color-mode';
 // Dynamic import for ImageCarousel to reduce initial bundle size
 const ImageCarousel = dynamic(() => import('./ImageCarousel'), {
   loading: () => (
-    <Box 
-      position="relative" 
-      w="100%" 
+    <Box
+      position="relative"
+      w="100%"
       h={{ base: '300px', md: '400px', lg: '500px' }}
       display="flex"
       alignItems="center"
@@ -38,12 +39,13 @@ const ImageCarousel = dynamic(() => import('./ImageCarousel'), {
     >
       <VStack gap={4}>
         <Spinner size="xl" color="blue.500" />
-        <Text color="gray.600" fontSize="sm">Loading carousel...</Text>
+        <Text color="gray.600" fontSize="sm">
+          Loading carousel...
+        </Text>
       </VStack>
     </Box>
-  )
+  ),
 });
-
 
 export const LandingHero = () => {
   const textColor = useColorModeValue('gray.900', 'gray.100');
@@ -53,7 +55,10 @@ export const LandingHero = () => {
   const cardBg = useColorModeValue('white', 'gray.800');
   const borderColor = useColorModeValue('gray.200', 'gray.700');
   const bgColor = useColorModeValue('white', undefined);
-  const bgGradient = useColorModeValue(undefined, 'linear-gradient(to bottom right, var(--chakra-colors-gray-900), var(--chakra-colors-gray-800))');
+  const bgGradient = useColorModeValue(
+    undefined,
+    'linear-gradient(to bottom right, var(--chakra-colors-gray-900), var(--chakra-colors-gray-800))'
+  );
   const featureBg = useColorModeValue('gray.50', 'blue.900');
   const featureBorder = useColorModeValue('gray.200', 'blue.700');
 
@@ -104,8 +109,8 @@ export const LandingHero = () => {
       <Container maxW="8xl" px={{ base: 4, md: 6, lg: 8 }}>
         <Grid templateColumns={{ base: '1fr', lg: '1fr 1.5fr' }} gap={{ base: 6, md: 8, lg: 20 }} alignItems="center">
           <GridItem>
-            <VStack 
-              align={{ base: 'center', lg: 'start' }} 
+            <VStack
+              align={{ base: 'center', lg: 'start' }}
               gap={{ base: 4, md: 6 }}
               css={{
                 animation: 'slideInLeft 0.8s ease-out',
@@ -140,7 +145,8 @@ export const LandingHero = () => {
                 textAlign={{ base: 'center', lg: 'left' }}
                 px={{ base: 2, md: 0 }}
               >
-                Faisal Ride connects professionals for safe, reliable inter-city carpooling. Save money, meet peers, and travel smarter.
+                Faisal Ride connects professionals for safe, reliable inter-city carpooling. Save money, meet peers, and
+                travel smarter.
               </Text>
 
               <Stack
@@ -177,12 +183,7 @@ export const LandingHero = () => {
                 </ButtonComponent>
               </Stack>
 
-              <HStack
-                gap={{ base: 3, md: 8 }}
-                wrap="wrap"
-                justify={{ base: 'center', lg: 'flex-start' }}
-                w="100%"
-              >
+              <HStack gap={{ base: 3, md: 8 }} wrap="wrap" justify={{ base: 'center', lg: 'flex-start' }} w="100%">
                 {stats.map((stat, index) => (
                   <VStack key={index} align="center" gap={1} minW={{ base: '60px', md: '80px' }} flex="1">
                     <Text fontSize={{ base: 'lg', md: '2xl' }} fontWeight="bold" color={accentColor}>
@@ -198,9 +199,9 @@ export const LandingHero = () => {
           </GridItem>
 
           <GridItem>
-            <VStack 
-              position="relative" 
-              order={{ base: -1, lg: 0 }} 
+            <VStack
+              position="relative"
+              order={{ base: -1, lg: 0 }}
               gap={6}
               css={{
                 animation: 'slideInRight 0.8s ease-out',
@@ -211,7 +212,7 @@ export const LandingHero = () => {
               }}
             >
               {/* Main Carousel Section */}
-              <Box
+              {/* <Box
                 position="relative"
                 borderRadius={{ base: 'xl', md: '2xl' }}
                 overflow="hidden"
@@ -229,10 +230,8 @@ export const LandingHero = () => {
                 }}
                 transition="all 0.3s ease"
               >
-                {/* Use the ImageCarousel component instead of static image */}
                 <ImageCarousel />
 
-                {/* Floating elements */}
                 <Box
                   position="absolute"
                   top={{ base: '12px', md: '24px' }}
@@ -259,7 +258,9 @@ export const LandingHero = () => {
                 >
                   🔴 Live
                 </Box>
-              </Box>
+              </Box> */}
+
+              <LandingTrips />
 
               {/* Features Grid Section */}
               <Box w="100%">
@@ -268,7 +269,7 @@ export const LandingHero = () => {
                 </Heading>
                 <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={4} w="100%">
                   {collaborationFeatures.map((feature, index) => (
-                    <Box 
+                    <Box
                       key={index}
                       css={{
                         animation: `fadeInUp 0.6s ease-out ${0.1 * index}s both`,

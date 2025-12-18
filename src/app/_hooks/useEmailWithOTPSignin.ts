@@ -92,7 +92,10 @@ export const useEmailWithOTPSignIn = (setAttempts: any) => {
         //   }
         // }
       } else {
-        await setTokensInStorage(res as any);
+        // Check if user has a draft trip to process
+        const { getDraftTrip } = await import('../_utils/processDraftTrips');
+        const hasDraftTrip = getDraftTrip() !== null;
+        await setTokensInStorage(res as any, hasDraftTrip);
       }
     } catch (error: any) {
       console.log(error);
@@ -109,6 +112,7 @@ export const useEmailWithOTPSignIn = (setAttempts: any) => {
   const register = async (user: IRegisterUser) => {
     setIsLoading(true);
     const res = await registerUser(user);
+    debugger
     if (res?.tokens) {
       toaster.create({
         title: 'Verification email has been sent to you. Please click on verify to confirm your authenticity. ',
@@ -116,8 +120,9 @@ export const useEmailWithOTPSignIn = (setAttempts: any) => {
         duration: 5000,
       });
 
-      await setTokensInStorage(res as any);
-
+      // Process drafts after registration
+      await setTokensInStorage(res as any, true);
+      
       push(routes.app.home);
     } else {
       toaster.create({
@@ -126,6 +131,7 @@ export const useEmailWithOTPSignIn = (setAttempts: any) => {
         duration: 5000,
       });
     }
+    debugger
     setIsLoading(false);
 
     return res;
@@ -142,7 +148,18 @@ export const useEmailWithOTPSignIn = (setAttempts: any) => {
     if (user?.message && (user.message === 'jwt expired' || user.message === 'invalid token')) {
       push(`${routes.admin.login}?message=token expired`);
     }
-    await setTokensInStorage(user);
+    // Check if user has a draft trip or booking to process
+    const { getDraftTrip } = await import('../_utils/processDraftTrips');
+    const { getBookingDraft } = await import('../_utils/processDraftBookings');
+    const hasDraft = getDraftTrip() !== null || getBookingDraft() !== null;
+    
+    await setTokensInStorage(user, hasDraft);
+    
+    // Process booking draft if exists
+    if (user?.user?.id) {
+      const { processDraftBooking } = await import('../_utils/processDraftBookings');
+      await processDraftBooking(user.user.id);
+    }
 
     setIsLoading(false);
 

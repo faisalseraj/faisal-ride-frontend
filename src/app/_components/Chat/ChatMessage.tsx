@@ -186,7 +186,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               <HStack gap={2}>
                 <Button
                   size="xs"
-                  colorScheme="blue"
+                  colorPalette="blue"
                   onClick={handleEdit}
                 >
                   <Check size={12} style={{ marginRight: '4px' }} />
@@ -278,7 +278,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             aria-label="Edit message"
             size="xs"
             variant="ghost"
-            colorScheme="gray"
+            colorPalette="gray"
             onClick={() => setIsEditing(true)}
           >
             <Edit size={12} />
@@ -287,7 +287,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             aria-label="Delete message"
             size="xs"
             variant="ghost"
-            colorScheme="red"
+            colorPalette="red"
             onClick={onDeleteOpen}
           >
             <Trash2 size={12} />
@@ -296,7 +296,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             aria-label="Reply to message"
             size="xs"
             variant="ghost"
-            colorScheme="gray"
+            colorPalette="gray"
             onClick={handleReply}
           />
         </HStack>
@@ -317,7 +317,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           <Button onClick={onDeleteClose}>
             Cancel
           </Button>
-          <Button colorScheme="red" onClick={handleDelete} ml={3}>
+          <Button colorPalette="red" onClick={handleDelete} ml={3}>
             Delete
           </Button>
         </MainFooter>

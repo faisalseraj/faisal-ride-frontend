@@ -1,6 +1,7 @@
-import { Box, ButtonGroup } from '@chakra-ui/react';
-
+import React from 'react';
+import { Box, Flex } from '@chakra-ui/react';
 import dynamic from 'next/dynamic';
+import { Button } from '@/components/ui/button';
 
 // Dynamic imports for better performance
 const DialogComponent = dynamic(() => import('@/components/Modal/DialogComponent'), {
@@ -17,13 +18,6 @@ const MainFooter = dynamic(() => import('@/components/Modal/DialogComponent').th
   ssr: false
 });
 
-const ButtonComponent = dynamic(() => import('@/components/Buttons/Button'), {
-  loading: () => (
-    <Box h="40px" w="200px" bg="gray.200" borderRadius="md" />
-  ),
-  ssr: false
-});
-
 interface ConfirmationProps {
   onConfirm?: () => void;
   onReject?: () => void;
@@ -32,8 +26,7 @@ interface ConfirmationProps {
   children: React.ReactNode;
   confirmText?: string;
   rejectText?: string;
-  isLoading: boolean;
-  extraAction?: any;
+  isLoading?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'xs' | 'xl' | 'full';
 }
 
@@ -43,10 +36,9 @@ export const ConfirmationDialog = ({
   title,
   onHide,
   children,
-  confirmText,
-  rejectText,
-  isLoading,
-  extraAction,
+  confirmText = 'Confirm',
+  rejectText = 'Cancel',
+  isLoading = false,
   size = 'md',
 }: ConfirmationProps) => {
   return (
@@ -62,30 +54,30 @@ export const ConfirmationDialog = ({
     >
       {children}
       <MainFooter>
-        <ButtonGroup>
+        <Flex gap={3} justify="flex-end" w="100%">
           {rejectText && onReject && (
-            <ButtonComponent
-              mt={4}
-              className="gradient-btn"
-              bg="blue.500 !important"
+            <Button
+              variant="ghost"
+              colorPalette="gray"
               onClick={onReject}
-              isLoading={isLoading}
+              loading={isLoading}
+              disabled={isLoading}
             >
               {rejectText}
-            </ButtonComponent>
+            </Button>
           )}
           {confirmText && onConfirm && (
-            <ButtonComponent
-              mt={4}
-              className="gradient-btn"
-              bg="red.500 !important"
+            <Button
+              variant="solid"
+              colorPalette="red"
               onClick={onConfirm}
-              isLoading={isLoading}
+              loading={isLoading}
+              disabled={isLoading}
             >
               {confirmText}
-            </ButtonComponent>
+            </Button>
           )}
-        </ButtonGroup>
+        </Flex>
       </MainFooter>
     </DialogComponent>
   );

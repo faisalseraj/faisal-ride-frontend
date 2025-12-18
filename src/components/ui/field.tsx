@@ -26,10 +26,11 @@ export interface FieldProps extends Omit<ChakraField.RootProps, 'label'> {
   optionalText?: string;
   type?: any;
   labelColor?: any;
+  noBorder?:boolean
 }
 
 export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field(props, ref) {
-  const { label, children, helperText, errorText, optionalText, bg, type, labelColor, ...rest } = props;
+  const { label, children, helperText, errorText, optionalText, bg, type, labelColor, noBorder, ...rest } = props;
 
   // Theme-aware colors
   const defaultLabelColor = useColorModeValue('gray.500', 'gray.400');
@@ -63,7 +64,7 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
           w={type === 'checkbox' && label ? '30px' : 'auto'}
           borderRadius={'8px'}
           {...(bg ? { bg } : {})}
-          border={type === 'checkbox' || type === 'switch' ? 'none' : `1px solid ${borderColor}`}
+          border={type === 'checkbox' || type === 'switch' || noBorder ? 'none' : `1px solid ${borderColor}`}
         >
           {children}
         </Box>

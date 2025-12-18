@@ -147,13 +147,13 @@ export const SubscriptionEmailAlerts = () => {
                             {notification.title}
                           </Text>
                           <Badge 
-                            colorScheme={priorityInfo.badge}
+                            colorPalette={priorityInfo.badge}
                             size="sm"
                           >
                             {notification.priority}
                           </Badge>
                           <Badge 
-                            colorScheme="green"
+                            colorPalette="green"
                             size="sm"
                           >
                             {notification.status}

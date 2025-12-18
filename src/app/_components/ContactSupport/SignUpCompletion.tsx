@@ -1,6 +1,7 @@
 import * as yup from 'yup';
 
-import { Box, Button, Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { FormProvider, useForm } from 'react-hook-form';
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';

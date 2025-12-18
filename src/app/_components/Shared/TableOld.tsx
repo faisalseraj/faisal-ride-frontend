@@ -149,7 +149,7 @@ export const CustomTable = ({
                       onClick={onAccordionToggle.bind(null, item)}
                       aria-label="Toggle details"
                       variant="ghost"
-                      colorScheme="gray"
+                      colorPalette="gray"
                       size="sm"
                     >
                       {accordion.includes((item as any)[keyField]) ? <ChevronUp /> : <ChevronDown />}
@@ -250,7 +250,7 @@ export const CustomTable = ({
                             onClick={onAccordionToggle.bind(null, item)}
                             aria-label="Toggle accordion"
                             variant="ghost"
-                            colorScheme="gray"
+                            colorPalette="gray"
                             size="sm"
                           >
                             {accordion.includes((item as any)[keyField]) ? <ChevronUp /> : <ChevronDown />}

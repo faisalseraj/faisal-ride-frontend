@@ -6,7 +6,6 @@ import {
   addParticipant,
   createDirectChat,
   createRoom,
-  createTowRequestChat,
   deleteMessage,
   editMessage,
   getDirectChats,
@@ -284,23 +283,7 @@ export const useCreateDirectChat = () => {
   });
 };
 
-// Create tow request chat
-export const useCreateTowRequestChat = () => {
-  const queryClient = useQueryClient();
 
-  return useMutation({
-    mutationFn: (towRequestId: string) => createTowRequestChat(towRequestId),
-    onSuccess: (newRoom) => {
-      // Invalidate and refetch rooms list
-      queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
-
-      // Add the new room to cache
-      if (newRoom) {
-        queryClient.setQueryData(chatKeys.room(newRoom.id), newRoom);
-      }
-    },
-  });
-};
 
 // Mark all rooms as read
 export const useMarkAllRoomsAsRead = () => {

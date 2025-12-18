@@ -203,7 +203,7 @@ const useValidLinks = (self: any, pathName: string) => {
   return useMemo(() => {
     if (!self?.userType) return [];
 
-    const routes = subscriptionAwareRoutes[self.userType] || [];
+    const routes = subscriptionAwareRoutes[self.userType] || subscriptionAwareRoutes.default || [];
     if (!routes.length) return [];
 
     const currentLink = typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : '/';

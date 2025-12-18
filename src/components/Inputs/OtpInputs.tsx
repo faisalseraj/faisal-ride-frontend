@@ -1,6 +1,7 @@
 // import { PinInput } from "../ui/pin-input";
 // import { Box, usePinInput } from "@chakra-ui/react";
-import { Button, ButtonGroup, PinInput, Stack, usePinInput } from '@chakra-ui/react';
+import { ButtonGroup, PinInput, Stack, usePinInput } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { useEffect, useRef, useState } from 'react';
 import { useColorModeValue } from '@/components/ui/color-mode';
 

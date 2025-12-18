@@ -4,17 +4,17 @@
 @tailwind components;
 @tailwind utilities;
 ::selection {
-  background-color: gray; /* Change to your desired background color */
+  background-color: rgb(244, 239, 239); /* Change to your desired background color */
   color: white; /* Optional: Change the text color */
 }
 
 /* For older browsers (Firefox) */
 ::-moz-selection {
-  background-color: gray;
+  background-color: rgb(244, 239, 239); /* Change to your desired background color */
   color: white;
 }
 :root {
-  --background: #56687a;
+  --background: rgb(244, 239, 239);
   --foreground: #1e293b;
 }
 
@@ -660,4 +660,570 @@ html {
   50% { 
     transform: translateY(-20px); 
   }
+}
+
+    .react-datepicker__input-container{
+      input{
+        border: unset !important;
+      }
+      input:focus{
+        border: unset !important;
+      }
+      input:active{
+        border: unset !important;
+      }
+      input:hover{
+        border: unset !important;
+      }
+      input:focus-visible{
+        border: unset !important;
+      }
+    }
+
+/* No border input focus-visible fix */
+input[data-no-border="true"]:focus-visible,
+input[data-no-border="true"]:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* DatePicker Portal z-index fix */
+.react-datepicker__portal {
+  z-index: 10000 !important;
+  position: fixed !important;
+}
+
+.react-datepicker-popper {
+  z-index: 10000 !important;
+}
+
+.react-datepicker__portal .react-datepicker {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 10000 !important;
+}
+
+/* Ensure date picker wrapper doesn't create stacking context issues */
+.date-picker-wrapper {
+  position: relative;
+  z-index: 0;
+}
+
+/* DatePicker Calendar Styling */
+.date-picker-dialog-content .react-datepicker {
+  border: none !important;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  box-shadow: none !important;
+  background-color: white !important;
+}
+
+.date-picker-dialog-content .react-datepicker__month {
+  background-color: white !important;
+}
+
+/* Use CSS to detect dark parent background - more reliable approach */
+.date-picker-dialog-content:has([style*="background-color: rgb(26, 32, 44)"]) .react-datepicker,
+.date-picker-dialog-content:has([style*="background-color:rgb(26, 32, 44)"]) .react-datepicker,
+.date-picker-dialog-content:has([style*="background-color: var(--chakra-colors-gray-800)"]) .react-datepicker {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+.date-picker-dialog-content:has([style*="background-color: rgb(26, 32, 44)"]) .react-datepicker__month,
+.date-picker-dialog-content:has([style*="background-color:rgb(26, 32, 44)"]) .react-datepicker__month,
+.date-picker-dialog-content:has([style*="background-color: var(--chakra-colors-gray-800)"]) .react-datepicker__month {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+/* Dark mode detection - Check if parent has dark background */
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker,
+.time-picker-dialog-content[style*="gray.800"] .react-datepicker,
+.time-picker-dialog-content[style*="gray-800"] .react-datepicker,
+.time-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker,
+.time-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__month,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__month,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__month,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__month,
+.time-picker-dialog-content[style*="gray.800"] .react-datepicker__month,
+.time-picker-dialog-content[style*="gray-800"] .react-datepicker__month,
+.time-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__month,
+.time-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__month {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+/* Dark mode day cells via parent background detection */
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day {
+  color: var(--chakra-colors-gray-100) !important;
+  background-color: transparent !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day:hover,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day:hover,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day:hover,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day:hover {
+  background-color: var(--chakra-colors-blue-900) !important;
+  color: var(--chakra-colors-gray-100) !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--selected,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--selected,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--selected,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--selected,
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--keyboard-selected,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--keyboard-selected,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--keyboard-selected,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--keyboard-selected {
+  background-color: var(--chakra-colors-blue-500) !important;
+  color: white !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--selected:hover,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--selected:hover,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--selected:hover,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--selected:hover {
+  background-color: var(--chakra-colors-blue-600) !important;
+  color: white !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--today,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--today,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--today,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--today {
+  border-color: var(--chakra-colors-blue-400) !important;
+  color: var(--chakra-colors-gray-100) !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--disabled,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--disabled,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--disabled,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--disabled {
+  color: var(--chakra-colors-gray-600) !important;
+  opacity: 0.4 !important;
+}
+
+.date-picker-dialog-content[style*="gray.800"] .react-datepicker__day--outside-month,
+.date-picker-dialog-content[style*="gray-800"] .react-datepicker__day--outside-month,
+.date-picker-dialog-content[style*="rgb(26, 32, 44)"] .react-datepicker__day--outside-month,
+.date-picker-dialog-content[style*="rgba(26, 32, 44"] .react-datepicker__day--outside-month {
+  color: var(--chakra-colors-gray-600) !important;
+  opacity: 0.5 !important;
+}
+
+.date-picker-dialog-content .react-datepicker__header {
+  background-color: var(--chakra-colors-blue-500) !important;
+  border-bottom: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  padding: 12px 0 !important;
+  color: white !important;
+}
+
+.date-picker-dialog-content .react-datepicker__header * {
+  color: white !important;
+}
+
+.date-picker-dialog-content .react-datepicker__current-month {
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  margin-bottom: 8px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day-names {
+  margin-bottom: 4px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day-name {
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  width: 36px !important;
+  line-height: 36px !important;
+  margin: 2px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__month {
+  margin: 8px !important;
+  padding: 8px !important;
+}
+
+/* Light theme - Day cells (explicit styling) */
+.date-picker-dialog-content .react-datepicker__day {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  margin: 2px !important;
+  border-radius: 8px !important;
+  color: var(--chakra-colors-gray-900) !important;
+  background-color: transparent !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day:hover {
+  background-color: var(--chakra-colors-blue-100) !important;
+  color: var(--chakra-colors-gray-900) !important;
+  border-radius: 8px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--selected,
+.date-picker-dialog-content .react-datepicker__day--keyboard-selected {
+  background-color: var(--chakra-colors-blue-500) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--selected:hover {
+  background-color: var(--chakra-colors-blue-600) !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--disabled {
+  color: var(--chakra-colors-gray-400) !important;
+  background-color: transparent !important;
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--disabled:hover {
+  background-color: transparent !important;
+  color: var(--chakra-colors-gray-400) !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--outside-month {
+  color: var(--chakra-colors-gray-400) !important;
+  opacity: 0.5 !important;
+}
+
+.date-picker-dialog-content .react-datepicker__day--today {
+  font-weight: 700 !important;
+  border: 2px solid var(--chakra-colors-blue-500) !important;
+  color: var(--chakra-colors-gray-900) !important;
+  background-color: transparent !important;
+}
+
+.date-picker-dialog-content .react-datepicker__navigation {
+  top: 12px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__navigation-icon::before {
+  border-color: white !important;
+}
+
+.date-picker-dialog-content .react-datepicker__navigation-icon:hover::before {
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.date-picker-dialog-content .react-datepicker__year-dropdown-container,
+.date-picker-dialog-content .react-datepicker__month-dropdown-container {
+  margin: 0 4px !important;
+}
+
+.date-picker-dialog-content .react-datepicker__year-dropdown,
+.date-picker-dialog-content .react-datepicker__month-dropdown {
+  border-radius: 8px !important;
+  border: 1px solid var(--chakra-colors-gray-300) !important;
+  background-color: white !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+.date-picker-dialog-content .react-datepicker__year-option,
+.date-picker-dialog-content .react-datepicker__month-option {
+  padding: 8px 12px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.date-picker-dialog-content .react-datepicker__year-option:hover,
+.date-picker-dialog-content .react-datepicker__month-option:hover {
+  background-color: var(--chakra-colors-blue-50) !important;
+}
+
+.date-picker-dialog-content .react-datepicker__year-option--selected,
+.date-picker-dialog-content .react-datepicker__month-option--selected {
+  background-color: var(--chakra-colors-blue-500) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* Dark mode support - Universal selectors for Chakra UI */
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__month,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__month,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__month,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+/* Dark mode - Day cells */
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day {
+  color: var(--chakra-colors-gray-100) !important;
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day:hover,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day:hover,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day:hover,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day:hover,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day:hover,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day:hover {
+  background-color: var(--chakra-colors-blue-900) !important;
+  color: var(--chakra-colors-gray-100) !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected,
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--keyboard-selected,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--selected,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--keyboard-selected,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--selected,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--keyboard-selected,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--keyboard-selected,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--selected,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--keyboard-selected,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--keyboard-selected {
+  background-color: var(--chakra-colors-blue-500) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected:hover,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--selected:hover,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--selected:hover,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected:hover,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--selected:hover,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--selected:hover {
+  background-color: var(--chakra-colors-blue-600) !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--outside-month,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--outside-month,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--outside-month,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--outside-month,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--outside-month,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--outside-month {
+  color: var(--chakra-colors-gray-600) !important;
+  opacity: 0.5 !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--today,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--today,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--today,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--today,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--today,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--today {
+  border-color: var(--chakra-colors-blue-400) !important;
+  color: var(--chakra-colors-gray-100) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--disabled,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--disabled,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--disabled,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled {
+  color: var(--chakra-colors-gray-600) !important;
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled:hover,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__day--disabled:hover,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__day--disabled:hover,
+html[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled:hover,
+html[class*="dark"] .date-picker-dialog-content .react-datepicker__day--disabled:hover,
+body[data-theme="dark"] .date-picker-dialog-content .react-datepicker__day--disabled:hover {
+  background-color: transparent !important;
+  color: var(--chakra-colors-gray-600) !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__year-dropdown,
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month-dropdown,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__year-dropdown,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__month-dropdown,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__year-dropdown,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__month-dropdown {
+  background-color: var(--chakra-colors-gray-800) !important;
+  border-color: var(--chakra-colors-gray-600) !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__year-option,
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month-option,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__year-option,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__month-option,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__year-option,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__month-option {
+  color: var(--chakra-colors-gray-100) !important;
+}
+
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__year-option:hover,
+[data-theme="dark"] .date-picker-dialog-content .react-datepicker__month-option:hover,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__year-option:hover,
+[data-chakra-theme*="dark"] .date-picker-dialog-content .react-datepicker__month-option:hover,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__year-option:hover,
+.chakra-ui-dark .date-picker-dialog-content .react-datepicker__month-option:hover {
+  background-color: var(--chakra-colors-gray-700) !important;
+}
+
+/* Time Picker Styling */
+.time-picker-dialog-content .react-datepicker {
+  border: none !important;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  box-shadow: none !important;
+}
+
+.time-picker-dialog-content .react-datepicker__header {
+  background-color: var(--chakra-colors-blue-500) !important;
+  border-bottom: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  padding: 12px 0 !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-container {
+  border-left: none !important;
+  width: 100% !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time {
+  background: transparent !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-box {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list {
+  padding: 0 !important;
+  height: 240px !important;
+  overflow-y: auto !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list-item {
+  height: 40px !important;
+  line-height: 40px !important;
+  padding: 0 16px !important;
+  color: var(--chakra-colors-gray-900) !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+  border-radius: 8px !important;
+  margin: 2px 8px !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list-item:hover {
+  background-color: var(--chakra-colors-blue-100) !important;
+  color: var(--chakra-colors-blue-700) !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list-item--selected {
+  background-color: var(--chakra-colors-blue-500) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list-item--disabled {
+  color: var(--chakra-colors-gray-400) !important;
+  cursor: not-allowed !important;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list-item--disabled:hover {
+  background-color: transparent !important;
+  color: var(--chakra-colors-gray-400) !important;
+}
+
+/* Dark mode support for time picker */
+[data-theme="dark"] .time-picker-dialog-content .react-datepicker,
+[data-chakra-theme*="dark"] .time-picker-dialog-content .react-datepicker,
+.chakra-ui-dark .time-picker-dialog-content .react-datepicker,
+html[data-theme="dark"] .time-picker-dialog-content .react-datepicker,
+html[class*="dark"] .time-picker-dialog-content .react-datepicker,
+body[data-theme="dark"] .time-picker-dialog-content .react-datepicker {
+  background-color: var(--chakra-colors-gray-800) !important;
+}
+
+[data-theme="dark"] .time-picker-dialog-content .react-datepicker__time-list-item,
+[data-chakra-theme*="dark"] .time-picker-dialog-content .react-datepicker__time-list-item,
+.chakra-ui-dark .time-picker-dialog-content .react-datepicker__time-list-item {
+  color: var(--chakra-colors-gray-100) !important;
+}
+
+[data-theme="dark"] .time-picker-dialog-content .react-datepicker__time-list-item:hover,
+[data-chakra-theme*="dark"] .time-picker-dialog-content .react-datepicker__time-list-item:hover,
+.chakra-ui-dark .time-picker-dialog-content .react-datepicker__time-list-item:hover {
+  background-color: var(--chakra-colors-blue-900) !important;
+  color: var(--chakra-colors-blue-300) !important;
+}
+
+[data-theme="dark"] .time-picker-dialog-content .react-datepicker__time-list-item--disabled,
+[data-chakra-theme*="dark"] .time-picker-dialog-content .react-datepicker__time-list-item--disabled,
+.chakra-ui-dark .time-picker-dialog-content .react-datepicker__time-list-item--disabled {
+  color: var(--chakra-colors-gray-600) !important;
+}
+
+[data-theme="dark"] .time-picker-dialog-content .react-datepicker__time-list-item--disabled:hover,
+[data-chakra-theme*="dark"] .time-picker-dialog-content .react-datepicker__time-list-item--disabled:hover,
+.chakra-ui-dark .time-picker-dialog-content .react-datepicker__time-list-item--disabled:hover {
+  background-color: transparent !important;
+  color: var(--chakra-colors-gray-600) !important;
+}
+
+/* Scrollbar styling for time picker */
+.time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-track {
+  background: var(--chakra-colors-gray-100);
+  border-radius: 3px;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-thumb {
+  background: var(--chakra-colors-gray-400);
+  border-radius: 3px;
+}
+
+.time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-thumb:hover {
+  background: var(--chakra-colors-gray-500);
+}
+
+.dark .time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-track {
+  background: var(--chakra-colors-gray-800);
+}
+
+.dark .time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-thumb {
+  background: var(--chakra-colors-gray-600);
+}
+
+.dark .time-picker-dialog-content .react-datepicker__time-list::-webkit-scrollbar-thumb:hover {
+  background: var(--chakra-colors-gray-500);
+}
+
+input:focus-visible{
+  outline: none !important;
 }

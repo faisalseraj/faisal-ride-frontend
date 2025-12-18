@@ -1,6 +1,6 @@
 // Development Service Worker - Auto-generated
-// Version: dev-1765470731415
-// Generated: 2025-12-11T16:32:11.415Z
+// Version: dev-1765991658397
+// Generated: 2025-12-17T17:14:18.397Z
 
 console.log('🔧 Development Service Worker loaded');
 

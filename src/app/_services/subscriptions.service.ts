@@ -32,8 +32,8 @@ export interface ISubscription {
   //   name: string;
   //   description?: string;
   //   monthlyPrice: number;
-  //   freeTowRequests: number;
-  //   additionalTowCost: number;
+  //   freeRides: number;
+  //   additionalRideCost: number;
   //   features?: string[];
   // };
 }

@@ -1,16 +1,8 @@
-import { Building, User as UserIcon } from 'lucide-react';
-import { Home, LogOut, Ticket } from 'lucide-react';
-import { Settings, Shield } from 'lucide-react';
+import { Building, Calendar, Car, Home, LogOut, MapPin, MessageCircle, Settings, Shield, Ticket, User as UserIcon } from 'lucide-react';
+import { FileText, Mail } from 'lucide-react';
 
-import { BarChart3 } from 'lucide-react';
-import { CreditCard } from 'lucide-react';
-import { FileText } from 'lucide-react';
-import { Mail } from 'lucide-react';
-import { MessageCircle } from 'lucide-react';
 import { ReactElement } from 'react';
 import { User } from '../_types';
-
-// import { useSubscriptionStatus } from '../_hooks/useSubscriptionStatus'; // Commented out - subscription not needed for now
 
 // Types
 export type RouteItem = {
@@ -25,7 +17,6 @@ export type RouteItem = {
   isIndicatorString?: boolean;
   isHidden?: boolean;
   priority?: number;
-  // requiresSubscription?: boolean; // Commented out - subscription not needed for now
 };
 
 export type UserRole = keyof ReturnType<typeof ROUTES_BY_ROLE>;
@@ -33,20 +24,14 @@ export type UserRole = keyof ReturnType<typeof ROUTES_BY_ROLE>;
 // Constants
 const COMMON_ROUTES = {
   dashboard: { name: 'Dashboard', path: '/dashboard', icon: <Home />, priority: 1 },
-  // checkLicense: { name: 'Check License', path: '/check-license', icon: <Send />, priority: 3+3 },
-  // logs: { name: 'Logs', path: '/log/all-logs', icon: <FileText /> },
-  // bookParking: { name: 'Book A Parking Space', path: '/book-parking', icon: <Car />, isHidden: true, priority: 4+3 },
-  // myBookings: { name: 'My Bookings', path: '/my-bookings', icon: <Car />, priority: 5+3 },
-  reports: { name: 'Reports', path: '/reports', icon: <BarChart3 />, priority: 5 },
-  emailLogs: { name: 'Email Logs', path: '/log/email-logs', icon: <Mail />, priority: 6 + 3 },
-  enhancedLogs: { name: 'Logs', path: '/enhanced-logs', icon: <FileText />, priority: 7 + 3 },
-  chat: { name: 'Chat', path: '/chat', icon: <MessageCircle />, priority: 8 + 3 },
-  profile: { name: 'Profile', path: '/profile', icon: <UserIcon />, priority: 9 + 3 },
-  // notifications: { name: 'Notifications', path: '/notifications', icon: <Bell />, indicatorKey: 'notifications', priority: 10+3 },
-  logout: { name: 'Logout', path: '/auth/signout', icon: <LogOut />, appendCurrentLink: true, priority: 11 + 3 },
+  trips: { name: 'Find a Ride', path: '/trips', icon: <MapPin />, priority: 2 },
+  myTrips: { name: 'My Trips', path: '/my-trips', icon: <Car />, priority: 3 },
+  myBookings: { name: 'My Bookings', path: '/my-bookings', icon: <Ticket />, priority: 4 },
+  enhancedLogs: { name: 'Logs', path: '/enhanced-logs', icon: <FileText />, priority: 7 },
+  chat: { name: 'Chat', path: '/chat', icon: <MessageCircle />, priority: 8 },
+  profile: { name: 'Profile', path: '/profile', icon: <UserIcon />, priority: 9 },
+  logout: { name: 'Logout', path: '/auth/signout', icon: <LogOut />, appendCurrentLink: true, priority: 10 },
 } as const;
-
-// Removed: TOW_REQUEST_ROUTES - parking/towing specific
 
 // Helper function to create role-specific routes
 const createRoleRoutes = (baseRoutes: RouteItem[], additionalRoutes: RouteItem[] = []): RouteItem[] => {
@@ -57,51 +42,25 @@ const createRoleRoutes = (baseRoutes: RouteItem[], additionalRoutes: RouteItem[]
 // Helper function to get common routes for most roles
 const getCommonRoutes = (): RouteItem[] => [
   COMMON_ROUTES.dashboard,
-  // COMMON_ROUTES.checkLicense,
+  COMMON_ROUTES.trips,
+  COMMON_ROUTES.myTrips,
+  COMMON_ROUTES.myBookings,
   COMMON_ROUTES.enhancedLogs,
-  // COMMON_ROUTES.myBookings,
   COMMON_ROUTES.chat,
-  // COMMON_ROUTES.notifications,
   COMMON_ROUTES.profile,
 ];
 
-// Removed: getApartmentRoutes - parking/towing specific
-
-// Removed: getTowCompanyRoutes, getTowRequestRoutes - parking/towing specific
-
-// Commented out - subscription not needed for now
-// Helper function to get subscription routes
-// const getSubscriptionRoutes = (): RouteItem[] => [
-//   {
-//     name: 'Subscription',
-//     path: '/subscription-management',
-//     icon: <CreditCard />,
-//     priority: 3,
-//   },
-// ];
-
-// Commented out - subscription not needed for now
-// Helper function to filter routes based on subscription status
-// const filterRoutesBySubscription = (routes: RouteItem[], hasActiveSubscription: boolean): RouteItem[] => {
-//   return routes.filter((route) => {
-//     // If route requires subscription and user doesn't have one, hide it
-//     if (route.requiresSubscription && !hasActiveSubscription) {
-//       return false;
-//     }
-//     // Recursively filter children
-//     if (route.children) {
-//       route.children = filterRoutesBySubscription(route.children, hasActiveSubscription);
-//     }
-//     return true;
-//   });
-// };
-
 export const ROUTES_BY_ROLE = ({
   isSuperAdmin = false,
-  userType = 'user',
-  // hasActiveSubscription = true, // Commented out - subscription not needed for now
+  userType,
   ...user
-}: Partial<User> & { userType?: string; /* hasActiveSubscription?: boolean */ }): Record<string, RouteItem[]> => {
+}: Partial<User> & { userType?: string }): Record<string, RouteItem[]> => {
+  // Common routes for all non-admin users
+  const commonUserRoutes = createRoleRoutes([
+    ...getCommonRoutes(),
+    COMMON_ROUTES.logout,
+  ]);
+
   return {
     admin: createRoleRoutes([
       COMMON_ROUTES.dashboard,
@@ -119,35 +78,18 @@ export const ROUTES_BY_ROLE = ({
           ]
         : []),
       { name: 'All Companies', path: '/companies/companies', icon: <Building />, priority: 5 },
-      // { name: 'Subscription Tiers', path: '/tiers', icon: <CreditCard />, priority: 6 }, // Commented out - subscription not needed for now
-      // { name: 'Subscription Management', path: '/admin-subscriptions', icon: <CreditCard />, priority: 7 }, // Commented out - subscription not needed for now
       { name: 'Roles Management', path: '/roles-management', icon: <Shield />, priority: 6 },
-      // COMMON_ROUTES.reports,
-      // COMMON_ROUTES.checkLicense,
-      // COMMON_ROUTES.logs,
+      { name: 'All Trips', path: '/trips', icon: <Car />, priority: 7 }, // Admin view only - no create
       COMMON_ROUTES.enhancedLogs,
-      COMMON_ROUTES.emailLogs,
-      // COMMON_ROUTES.bookParking,
-      // COMMON_ROUTES.myBookings,
+      { name: 'Email Logs', path: '/log/email-logs', icon: <Mail />, priority: 8 },
       COMMON_ROUTES.chat,
       COMMON_ROUTES.profile,
-      // COMMON_ROUTES.notifications,
       COMMON_ROUTES.logout,
     ]),
 
-    // Removed: apartment-complex-owner, apartment-complex-manager, apartment-complex-employee - parking specific
-    // Removed: tow-company-owner, tow-company-manager, tow-company-employee - towing specific
-    // Removed: parking-spaces-provider-owner, parking-spaces-provider-employee - parking specific
-    // Removed: tow-requester - towing specific
-    // Removed: renter - parking specific
-
-    // Generic user routes (can be customized for carpooling)
-    user: createRoleRoutes([
-      ...getCommonRoutes(),
-      // ...getSubscriptionRoutes(), // Commented out - subscription not needed for now
-      COMMON_ROUTES.emailLogs,
-      COMMON_ROUTES.logout,
-    ]),
+    // Fallback routes for any user type not explicitly defined
+    // These will be used for all non-admin user types
+    default: commonUserRoutes,
   };
 };
 
@@ -189,15 +131,13 @@ export const routes = {
     home: '/dashboard',
     login: '/auth/signin',
   },
-  main: {
-    home: '/ai/home',
-  },
-  // Removed: towRequest routes - parking/towing specific
-  ride: {
-    list: '/rides',
-    new: '/rides/new',
-    details: (id: string) => `/rides/${id}`,
-    invite: (token: string) => `/ride-invite/${token}`,
+  trip: {
+    list: '/trips',
+    new: '/trips/new',
+    details: (id: string) => `/trips/${id}`,
+    myTrips: '/trips/my-trips',
+    myBookings: '/trips/my-bookings',
+    search: '/trips/search',
   },
   chat: {
     main: '/chat',

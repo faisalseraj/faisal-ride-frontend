@@ -1,7 +1,8 @@
 'use client';
 
 import { AlertTriangle, ArrowLeft, Home, ShieldX } from 'lucide-react';
-import { Box, Button, Card, CardBody, CardHeader, Flex, Heading, Icon, Stack, Text, VStack } from '@chakra-ui/react';
+import { Box, Card, CardBody, CardHeader, Flex, Heading, Icon, Stack, Text, VStack } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 
 import { useRouter } from 'next/navigation';
 
@@ -61,21 +62,21 @@ export default function AccessDenied({
 
             <Stack direction={{ base: 'column', sm: 'row' }} gap={4} pt={4}>
               {showBackButton && (
-                <Button variant="outline" colorScheme="gray" onClick={handleGoBack} flex="1" size="lg">
+                <Button variant="outline" colorPalette="gray" onClick={handleGoBack} flex="1" size="lg">
                   <ArrowLeft size={20} />
                   Go Back
                 </Button>
               )}
 
               {showHomeButton && (
-                <Button colorScheme="blue" onClick={handleGoHome} flex="1" size="lg">
+                <Button colorPalette="blue" onClick={handleGoHome} flex="1" size="lg">
                   <Home size={20} />
                   Go to Dashboard
                 </Button>
               )}
 
               {onRetry && (
-                <Button variant="ghost" colorScheme="blue" onClick={onRetry} size="lg">
+                <Button variant="ghost" colorPalette="blue" onClick={onRetry} size="lg">
                   Try Again
                 </Button>
               )}

@@ -17,16 +17,20 @@ export interface ILocation {
  * Passenger booking information
  */
 export interface IPassenger {
-  userId: string;
-  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  userId: string | any;
+  status: 'pending' | 'confirmed' | 'rejected' | 'cancelled' | 'completed';
   seats: number;
   pricePerSeat: number;
   totalPrice: number;
   bookedAt: string;
+  requestedAt?: string;
+  respondedAt?: string;
   cancelledAt?: string;
   cancellationReason?: string;
+  rejectionReason?: string;
   pickupLocation?: ILocation;
   dropoffLocation?: ILocation;
+  pickupNote?: string;
 }
 
 /**
@@ -38,15 +42,16 @@ export type TripStatus = 'scheduled' | 'active' | 'completed' | 'cancelled' | 'f
  * Trip interface
  */
 export interface ITrip {
-  _id?: string;
+  id?: string;
   driverId: string | {
-    _id: string;
+    id: string;
     firstName: string;
     lastName?: string;
     email?: string;
     image?: string;
     avgRating?: number;
     totalRides?: number;
+    phoneNumber?: string;
   };
   origin: ILocation;
   destination: ILocation;
@@ -125,6 +130,7 @@ export interface CreateTripDTO {
   maxLuggage?: number;
   routeDistance?: number;
   routePolyline?: string;
+  vehicleId?: string; // Vehicle ID or JSON stringified vehicle info
 }
 
 /**
@@ -141,6 +147,7 @@ export interface BookTripDTO {
   seats: number;
   pickupLocation?: ILocation;
   dropoffLocation?: ILocation;
+  pickupNote?: string;
 }
 
 /**
@@ -289,6 +296,27 @@ export const cancelBooking = async (tripId: string, reason?: string): Promise<IT
   return await call<ITrip>({
     method: 'POST',
     path: `v1/trips/${tripId}/cancel-booking`,
+    data: { reason } as Record<string, unknown>,
+  }) as ITrip;
+};
+
+/**
+ * Accept booking request
+ */
+export const acceptBooking = async (tripId: string, passengerId: string): Promise<ITrip> => {
+  return await call<ITrip>({
+    method: 'POST',
+    path: `v1/trips/${tripId}/bookings/${passengerId}/accept`,
+  }) as ITrip;
+};
+
+/**
+ * Reject booking request
+ */
+export const rejectBooking = async (tripId: string, passengerId: string, reason?: string): Promise<ITrip> => {
+  return await call<ITrip>({
+    method: 'POST',
+    path: `v1/trips/${tripId}/bookings/${passengerId}/reject`,
     data: { reason } as Record<string, unknown>,
   }) as ITrip;
 };

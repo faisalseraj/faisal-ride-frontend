@@ -3,7 +3,7 @@ import { call } from '.';
 export interface ChatRoom {
   id: string;
   name?: string;
-  type: 'direct' | 'group';
+  type: 'direct' | 'group' | 'tow-request' | 'trip';
   participants: {
     id: string;
     name: string;
@@ -22,6 +22,8 @@ export interface ChatRoom {
   };
   unreadCount: number;
   isActive: boolean;
+  towRequestId?: string;
+  tripId?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -63,9 +65,10 @@ export interface ChatMessage {
 
 export interface CreateRoomRequest {
   name?: string;
-  type: 'direct' | 'group';
+  type: 'direct' | 'group' | 'tow-request' | 'trip';
   participants: string[];
-  // Removed: towRequestId - parking/towing specific
+  towRequestId?: string;
+  tripId?: string;
   metadata?: {
     description?: string;
     avatar?: string;

@@ -1,6 +1,7 @@
 'use client';
 
-import { Badge, Box, Button, Flex, HStack, Input, Spinner, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Badge, Box, Flex, HStack, Input, Spinner, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import DialogComponent, { MainFooter } from '@/components/Modal/DialogComponent';
 import React, { useCallback, useEffect, useState } from 'react';
 import { RefreshCw, Search, User, Users } from 'lucide-react';
@@ -139,7 +140,7 @@ const UserSelectionModal: React.FC<UserSelectionModalProps> = ({ isOpen, onClose
             <Text fontSize="sm" fontWeight="medium">
               Search Users
             </Text>
-            <Button size="xs" variant="ghost" colorScheme="blue" onClick={() => refetch()} loading={isLoading}>
+            <Button size="xs" variant="ghost" colorPalette="blue" onClick={() => refetch()} loading={isLoading}>
               <RefreshCw size={12} />
             </Button>
           </Flex>
@@ -174,7 +175,7 @@ const UserSelectionModal: React.FC<UserSelectionModalProps> = ({ isOpen, onClose
                 <Text color="red.500" fontSize="sm" textAlign="center">
                   Failed to load users
                 </Text>
-                <Button size="sm" colorScheme="blue" variant="outline" onClick={() => refetch()}>
+                <Button size="sm" colorPalette="blue" variant="outline" onClick={() => refetch()}>
                   Retry
                 </Button>
               </VStack>
@@ -228,11 +229,11 @@ const UserSelectionModal: React.FC<UserSelectionModalProps> = ({ isOpen, onClose
                       </VStack>
                     </HStack>
                     <VStack align="end" gap={1}>
-                      <Badge colorScheme={getUserTypeColor(user.userType)} size="sm">
+                      <Badge colorPalette={getUserTypeColor(user.userType)} size="sm">
                         {user.userType.replace('-', ' ').toUpperCase()}
                       </Badge>
                       {user.isSuspended && (
-                        <Badge colorScheme="red" size="sm">
+                        <Badge colorPalette="red" size="sm">
                           SUSPENDED
                         </Badge>
                       )}

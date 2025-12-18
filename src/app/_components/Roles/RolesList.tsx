@@ -1,14 +1,16 @@
 'use client';
 
 import { Badge, Box, Code, HStack, IconButton, Spinner, Text, VStack } from '@chakra-ui/react';
-import { Edit, Info, Trash2 } from 'lucide-react';
+import { Edit, Info, Plus, Trash2 } from 'lucide-react';
 import {
   IRole,
+  CreateRoleDTO,
   getAllPermissions,
   getAllRoles,
   getApisByPermission,
   removePermissionFromAllRoles,
   updateRole,
+  createRole,
 } from '@/app/_services/roles.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -26,8 +28,11 @@ export const RolesList = () => {
   const { self } = useSelf();
   const [selectedRole, setSelectedRole] = useState<IRole | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
   const [newPermission, setNewPermission] = useState<string>('');
+  const [newRoleName, setNewRoleName] = useState<string>('');
+  const [newRoleDescription, setNewRoleDescription] = useState<string>('');
   const [permissionToDelete, setPermissionToDelete] = useState<string | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [permissionToView, setPermissionToView] = useState<string | null>(null);
@@ -83,6 +88,33 @@ export const RolesList = () => {
       toaster.create({
         title: 'Error',
         description: error?.message || 'Failed to update role',
+        type: 'error',
+        duration: 5000,
+      });
+    },
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (data: CreateRoleDTO) => createRole(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['roles'] });
+      queryClient.invalidateQueries({ queryKey: ['all-permissions'] });
+      setIsCreateOpen(false);
+      setNewRoleName('');
+      setNewRoleDescription('');
+      setSelectedPermissions([]);
+      setNewPermission('');
+      toaster.create({
+        title: 'Success',
+        description: 'Role created successfully',
+        type: 'success',
+        duration: 3000,
+      });
+    },
+    onError: (error: any) => {
+      toaster.create({
+        title: 'Error',
+        description: error?.message || 'Failed to create role',
         type: 'error',
         duration: 5000,
       });
@@ -149,6 +181,49 @@ export const RolesList = () => {
     setSelectedRole(null);
     setSelectedPermissions([]);
     setNewPermission('');
+  };
+
+  const handleCreateNew = () => {
+    setIsCreateOpen(true);
+    setSelectedPermissions([]);
+    setNewRoleName('');
+    setNewRoleDescription('');
+    setNewPermission('');
+  };
+
+  const handleCancelCreate = () => {
+    setIsCreateOpen(false);
+    setNewRoleName('');
+    setNewRoleDescription('');
+    setSelectedPermissions([]);
+    setNewPermission('');
+  };
+
+  const handleSaveNew = () => {
+    if (!newRoleName.trim()) {
+      toaster.create({
+        title: 'Error',
+        description: 'Role name is required',
+        type: 'error',
+        duration: 3000,
+      });
+      return;
+    }
+
+    if (selectedPermissions.length === 0) {
+      toaster.create({
+        title: 'Warning',
+        description: 'No permissions selected. Role will be created without permissions.',
+        type: 'warning',
+        duration: 3000,
+      });
+    }
+
+    createMutation.mutate({
+      name: newRoleName.trim().toLowerCase(),
+      permissions: selectedPermissions,
+      description: newRoleDescription.trim() || undefined,
+    });
   };
 
   const handleDeletePermission = (permission: string) => {
@@ -221,16 +296,28 @@ export const RolesList = () => {
   return (
     <Box p={{ base: 4, md: 8 }}>
       <VStack align="stretch" gap={6}>
-        <Box>
-          <Text fontSize="2xl" fontWeight="bold" color={textColor} mb={2}>
-            Roles Management
-          </Text>
-          <Text color={textColor} fontSize="sm">
-            Manage role permissions. Only administrators can modify roles.
-          </Text>
-        </Box>
+        <HStack justify="space-between" align="flex-start">
+          <Box>
+            <Text fontSize="2xl" fontWeight="bold" color={textColor} mb={2}>
+              Roles Management
+            </Text>
+            <Text color={textColor} fontSize="sm">
+              Manage role permissions. Only administrators can modify roles.
+            </Text>
+          </Box>
+          {!isEditOpen && !isCreateOpen && (
+            <ButtonComponent
+              onClick={handleCreateNew}
+              bg="green.500"
+              _hover={{ bg: 'green.600' }}
+              leftIcon={<Plus size={18} />}
+            >
+              Create New Role
+            </ButtonComponent>
+          )}
+        </HStack>
 
-        {!isEditOpen ? (
+        {!isEditOpen && !isCreateOpen ? (
           <CustomTable
             tableId="roles-table"
             resizable={true}
@@ -248,7 +335,7 @@ export const RolesList = () => {
               </HStack>
             )}
           />
-        ) : (
+        ) : isEditOpen ? (
           <Box bg={bgColor} p={6} rounded="lg" border="1px solid" borderColor={borderColor}>
             <VStack align="stretch" gap={4}>
               <Box>
@@ -318,7 +405,7 @@ export const RolesList = () => {
                           aria-label={`View APIs using ${permission}`}
                           size="sm"
                           variant="ghost"
-                          colorScheme="blue"
+                          colorPalette="blue"
                           onClick={() => handleViewApis(permission)}
                         >
                           <Info size={16} />
@@ -327,7 +414,7 @@ export const RolesList = () => {
                           aria-label={`Delete ${permission} from all roles`}
                           size="sm"
                           variant="ghost"
-                          colorScheme="red"
+                          colorPalette="red"
                           onClick={() => handleDeletePermission(permission)}
                         >
                           <Trash2 size={16} />
@@ -371,6 +458,132 @@ export const RolesList = () => {
                 </ButtonComponent>
                 <ButtonComponent bg="green.500" isLoading={updateMutation.isPending} onClick={handleSave}>
                   Save Changes
+                </ButtonComponent>
+              </HStack>
+            </VStack>
+          </Box>
+        ) : (
+          <Box bg={bgColor} p={6} rounded="lg" border="1px solid" borderColor={borderColor}>
+            <VStack align="stretch" gap={4}>
+              <Box>
+                <Text fontSize="xl" fontWeight="bold" color={textColor} mb={1}>
+                  Create New Role
+                </Text>
+                <Text fontSize="sm" color={textColor} opacity={0.7}>
+                  Create a new user type with custom permissions
+                </Text>
+              </Box>
+
+              <VStack align="stretch" gap={3}>
+                <InputComponent
+                  type="text"
+                  label="Role Name"
+                  placeholder="e.g., moderator, driver, passenger"
+                  value={newRoleName}
+                  onChange={(e) => setNewRoleName(e.target.value)}
+                  required
+                  helperText="Role name will be converted to lowercase (e.g., 'Moderator' becomes 'moderator')"
+                />
+
+                <InputComponent
+                  type="textarea"
+                  label="Description (Optional)"
+                  placeholder="Describe what this role is for..."
+                  value={newRoleDescription}
+                  onChange={(e) => setNewRoleDescription(e.target.value)}
+                  rows={3}
+                />
+              </VStack>
+
+              <Box maxH="500px" overflowY="auto" border="1px solid" borderColor={borderColor} p={4} rounded="md">
+                <Text fontWeight="medium" color={textColor} mb={4}>
+                  Select Permissions:
+                </Text>
+
+                {/* Add new permission input */}
+                <Box mb={4} p={3} bg={inputBgColor} rounded="md">
+                  <HStack gap={2}>
+                    <InputComponent
+                      type="text"
+                      placeholder="Enter new permission name (e.g., 'manageReports')"
+                      value={newPermission}
+                      onChange={(e) => setNewPermission(e.target.value)}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleAddNewPermission();
+                        }
+                      }}
+                      size="sm"
+                      flex={1}
+                    />
+                    <ButtonComponent
+                      size="sm"
+                      onClick={handleAddNewPermission}
+                      disabled={!newPermission.trim() || selectedPermissions.includes(newPermission.trim())}
+                    >
+                      Add
+                    </ButtonComponent>
+                  </HStack>
+                </Box>
+
+                <VStack align="stretch" gap={2}>
+                  {/* Show existing permissions from all roles */}
+                  {(allPermissions || []).map((permission) => (
+                    <HStack key={permission} justify="space-between" align="center">
+                      <Box flex={1}>
+                        <InputComponent
+                          type="checkbox"
+                          label={permission}
+                          checked={selectedPermissions.includes(permission)}
+                          onChange={(event) => {
+                            const isChecked =
+                              Boolean(event?.target?.value) || Boolean((event?.target as HTMLInputElement)?.checked);
+                            if (isChecked !== selectedPermissions.includes(permission)) {
+                              handlePermissionToggle(permission);
+                            }
+                          }}
+                          size="md"
+                        />
+                      </Box>
+                    </HStack>
+                  ))}
+
+                  {/* Show custom permissions that are not in allPermissions list */}
+                  {selectedPermissions
+                    .filter((p) => !(allPermissions || []).includes(p))
+                    .map((permission) => (
+                      <Box
+                        key={permission}
+                        p={2}
+                        border="1px solid"
+                        borderColor={borderColor}
+                        rounded="md"
+                        bg={customPermissionBgColor}
+                      >
+                        <HStack justify="space-between">
+                          <InputComponent
+                            type="checkbox"
+                            label={permission}
+                            checked={true}
+                            onChange={() => handleRemovePermission(permission)}
+                            size="md"
+                          />
+                          <Text fontSize="xs" color={customPermissionTextColor} fontStyle="italic">
+                            Custom
+                          </Text>
+                        </HStack>
+                      </Box>
+                    ))}
+                </VStack>
+              </Box>
+
+              <HStack justify="flex-end" gap={2} mt={4}>
+                <ButtonComponent variant="secondary" onClick={handleCancelCreate}>
+                  Cancel
+                </ButtonComponent>
+                <ButtonComponent bg="green.500" isLoading={createMutation.isPending} onClick={handleSaveNew}>
+                  Create Role
                 </ButtonComponent>
               </HStack>
             </VStack>
@@ -441,7 +654,7 @@ export const RolesList = () => {
                       <Box key={index} p={3} border="1px solid" borderColor={borderColor} rounded="md" bg={bgColor}>
                         <HStack justify="space-between" align="start" mb={2}>
                           <Badge
-                            colorScheme={
+                            colorPalette={
                               api.method === 'GET'
                                 ? 'green'
                                 : api.method === 'POST'
@@ -485,7 +698,7 @@ export const RolesList = () => {
                               {api.permissions.map((perm, permIndex) => (
                                 <Badge
                                   key={permIndex}
-                                  colorScheme={perm === permissionToView ? 'blue' : 'gray'}
+                                  colorPalette={perm === permissionToView ? 'blue' : 'gray'}
                                   fontSize="xs"
                                   px={2}
                                   py={1}

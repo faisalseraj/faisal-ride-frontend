@@ -80,6 +80,7 @@ import { useColorModeValue as useChakraColorModeValue } from '@/components/ui/co
 import { useRouter } from 'next/navigation';
 import { useSelf } from '@/app/_hooks/useSelf';
 import { useSubscriptionManagement } from '@/app/_hooks/useSubscriptionManagement';
+import { getCurrency } from '@/app/_utils/currency';
 
 interface EnhancedSubscriptionManagementProps {
   companyId: string;
@@ -442,7 +443,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
       label: 'Default',
       renderValue: (isDefault: boolean, mainData: PaymentMethod, data: any) =>
         isDefault ? (
-          <Badge colorScheme="green" variant="subtle">
+          <Badge colorPalette="green" variant="subtle">
             <Icon as={Star} boxSize={3} mr={1} />
             Default
           </Badge>
@@ -500,7 +501,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
             </Box>
           </Alert.Root>
           <ButtonComponent
-            colorScheme="blue"
+            colorPalette="blue"
             onClick={() => router.push('/checkout/subscription/required')}
             loading={isSubscriptionLoading}
           >
@@ -526,7 +527,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                   <Text color={textColor}>Manage your subscription, billing, and payment methods</Text>
                 </VStack>
                 <HStack gap={2}>
-                  <ButtonComponent size="sm" variant="secondary" colorScheme="blue" onClick={handleChangePlan}>
+                  <ButtonComponent size="sm" variant="secondary" colorPalette="blue" onClick={handleChangePlan}>
                     <Icon as={RefreshCw} boxSize={4} mr={2} />
                     Change Plan
                   </ButtonComponent>
@@ -566,7 +567,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                                   boxSize={4}
                                   color={`${getStatusColor(currentSubscription.status)}.500`}
                                 />
-                                <Badge colorScheme={getStatusColor(currentSubscription.status)} variant="subtle">
+                                <Badge colorPalette={getStatusColor(currentSubscription.status)} variant="subtle">
                                   {currentSubscription.status.toUpperCase()}
                                 </Badge>
                               </HStack>
@@ -655,7 +656,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                       <HStack gap={2} justify="flex-end" mt={6}>
                         {!currentSubscription.autoRenew && currentSubscription.status === 'active' ? (
                           <ButtonComponent
-                            colorScheme="green"
+                            colorPalette="green"
                             onClick={() => reactivateSubscriptionMutation.mutate()}
                             loading={reactivateSubscriptionMutation.isPending}
                           >
@@ -665,7 +666,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                         ) : (
                           <ButtonComponent
                             variant="secondary"
-                            colorScheme="red"
+                            colorPalette="red"
                             onClick={handleCancelSubscription}
                             loading={cancelSubscriptionMutation.isPending}
                           >
@@ -687,7 +688,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                         Billing history is managed through Stripe. Click "Manage in Stripe" to view detailed billing
                         information.
                       </Text>
-                      <ButtonComponent colorScheme="blue" onClick={handleManageSubscription} loading={isSubscriptionLoading}>
+                      <ButtonComponent colorPalette="blue" onClick={handleManageSubscription} loading={isSubscriptionLoading}>
                         <Icon as={ExternalLink} boxSize={4} mr={2} />
                         View Billing History in Stripe
                       </ButtonComponent>
@@ -706,7 +707,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                         cardLess
                         header="Payment Methods"
                         headerAction={
-                          <ButtonComponent size="sm" colorScheme="blue" onClick={createNewSetupIntent}>
+                          <ButtonComponent size="sm" colorPalette="blue" onClick={createNewSetupIntent}>
                             <Icon as={Plus} boxSize={4} mr={2} />
                             Add Card
                           </ButtonComponent>
@@ -747,7 +748,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                                     aria-label="Delete card"
                                     size="sm"
                                     variant="ghost"
-                                    colorScheme="red"
+                                    colorPalette="red"
                                     onClick={() => handleDeletePaymentMethod(pm.id)}
                                   >
                                     <Trash2 />
@@ -784,7 +785,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                             label: 'Amount',
                             renderValue: (amount: number | null | undefined, invoice: Invoice) => {
                               const safeAmount = typeof amount === 'number' && !isNaN(amount) ? amount : 0;
-                              const safeCurrency = invoice?.currency || 'USD';
+                              const safeCurrency = invoice?.currency || getCurrency();
                               return (
                                 <Text fontWeight="bold">
                                   {safeCurrency} {safeAmount?.toFixed(2)}
@@ -799,7 +800,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                               const safeStatus = status || 'draft';
                               const statusColor = safeStatus === 'paid' ? 'green' : safeStatus === 'open' ? 'blue' : 'red';
                               return (
-                                <Badge colorScheme={statusColor} variant="subtle">
+                                <Badge colorPalette={statusColor} variant="subtle">
                                   {safeStatus.toUpperCase()}
                                 </Badge>
                               );
@@ -856,7 +857,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
                                         aria-label="Download invoice"
                                         size="sm"
                                         variant="ghost"
-                                        colorScheme="blue"
+                                        colorPalette="blue"
                                         onClick={(e) => {
                                           e.stopPropagation();
                                           handleDownloadInvoice(invoice);
@@ -925,7 +926,7 @@ export const EnhancedSubscriptionManagement = ({ hideHeader }: { hideHeader?: bo
               Keep Subscription
             </ButtonComponent>
             <ButtonComponent
-              colorScheme="orange"
+              colorPalette="orange"
               onClick={handleConfirmCancel}
               loading={cancelSubscriptionMutation.isPending}
             >
@@ -1037,7 +1038,7 @@ const AddCardForm: React.FC<AddCardFormProps> = ({ isOpen, onClose, onSuccess })
             <ButtonComponent variant="secondary" onClick={onClose} disabled={isProcessing}>
               Cancel
             </ButtonComponent>
-            <ButtonComponent colorScheme="blue" type="submit" loading={isProcessing} disabled={!stripe || isProcessing}>
+            <ButtonComponent colorPalette="blue" type="submit" loading={isProcessing} disabled={!stripe || isProcessing}>
               Add Card
             </ButtonComponent>
           </HStack>

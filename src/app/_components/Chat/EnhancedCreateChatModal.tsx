@@ -1,6 +1,7 @@
 'use client';
 
-import { Badge, Box, Button, Flex, HStack, IconButton, Input, Spinner, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Badge, Box, Flex, HStack, IconButton, Input, Spinner, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import DialogComponent, { MainFooter } from '@/components/Modal/DialogComponent';
 import { MessageCircle, RefreshCw, Search, User, UserPlus, Users, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -18,8 +19,8 @@ interface EnhancedCreateChatModalProps {
   isOpen: boolean;
   onClose: () => void;
   onChatCreated?: (room: any) => void;
-  context?: 'tow-request' | 'general'; // Context from where the modal was opened
-  towRequestId?: string; // If opened from tow request context
+  context?: 'trip' | 'general'; // Context from where the modal was opened
+  tripId?: string; // If opened from trip context
 }
 
 const EnhancedCreateChatModal: React.FC<EnhancedCreateChatModalProps> = ({ 
@@ -27,9 +28,9 @@ const EnhancedCreateChatModal: React.FC<EnhancedCreateChatModalProps> = ({
   onClose, 
   onChatCreated,
   context = 'general',
-  towRequestId
+  tripId
 }) => {
-  const { createRoom, createDirectChat, createTowRequestChat } = useChatContext();
+  const { createRoom, createDirectChat } = useChatContext();
   const { self } = useSelf();
 const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
   const [searchTerm, setSearchTerm] = useState('');
@@ -64,22 +65,20 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
 
   // Auto-detect chat type based on context and selected users
   const chatType = useMemo(() => {
-    if (context === 'tow-request') return 'tow-request';
     if (selectedUsers.length === 1) return 'direct';
     if (selectedUsers.length > 1) return 'group';
     return 'direct';
-  }, [context, selectedUsers.length]);
+  }, [selectedUsers.length]);
 
   // Generate chat name based on selected users
   const chatName = useMemo(() => {
-    if (context === 'tow-request') return `Tow Request Chat`;
     if (selectedUsers.length === 1) return selectedUsers[0].fullName;
     if (selectedUsers.length > 1) {
       const names = selectedUsers.map(user => user.fullName).join(', ');
       return names.length > 50 ? `${names.substring(0, 47)}...` : names;
     }
     return '';
-  }, [context, selectedUsers]);
+  }, [selectedUsers]);
 
   const handleUserSelect = (user: UserType) => {
     if (!selectedUsers.some(selected => selected._id === user._id)) {
@@ -107,10 +106,7 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
     try {
       let room;
 
-      if (context === 'tow-request' && towRequestId) {
-        // Create tow request chat
-        room = await createTowRequestChat(towRequestId);
-      } else if (selectedUsers.length === 1) {
+      if (selectedUsers.length === 1) {
         // Create direct chat
         room = await createDirectChat(selectedUsers[0]._id);
       } else {
@@ -126,7 +122,7 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
       if (room) {
         toaster.create({
           title: 'Chat Created',
-          description: `Successfully created ${chatType === 'direct' ? 'direct' : chatType === 'group' ? 'group' : 'tow request'} chat`,
+          description: `Successfully created ${chatType === 'direct' ? 'direct' : 'group'} chat`,
           type: 'success',
           duration: 3000,
         });
@@ -189,12 +185,6 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
 
   const getChatTypeInfo = () => {
     switch (chatType) {
-      case 'tow-request':
-        return {
-          icon: <MessageCircle size={16} />,
-          label: 'Tow Request Chat',
-          description: 'Chat for tow request participants'
-        };
       case 'direct':
         return {
           icon: <User size={16} />,
@@ -299,13 +289,13 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
         )}
 
         {/* Search Users */}
-        {context !== 'tow-request' && (
+        {(
           <Box>
             <Flex justify="space-between" align="center" mb={2}>
               <Text fontSize="sm" fontWeight="medium">
                 Add Participants
               </Text>
-              <Button size="xs" variant="ghost" colorScheme="blue" onClick={() => refetch()} loading={isLoading}>
+              <Button size="xs" variant="ghost" colorPalette="blue" onClick={() => refetch()} loading={isLoading}>
                 <RefreshCw size={12} />
               </Button>
             </Flex>
@@ -322,7 +312,7 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
         )}
 
         {/* Users List */}
-        {context !== 'tow-request' && (
+        {(
           <Box maxH="300px" overflowY="auto" border="1px" borderColor="gray.200" borderRadius="md">
             {isLoading ? (
               <Flex align="center" justify="center" p={6}>
@@ -397,11 +387,11 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
                         </VStack>
                       </HStack>
                       <VStack align="end" gap={1}>
-                        <Badge colorScheme={getUserTypeColor(user.userType)} size="sm">
+                        <Badge colorPalette={getUserTypeColor(user.userType)} size="sm">
                           {user.userType.replace('-', ' ').toUpperCase()}
                         </Badge>
                         {user.isSuspended && (
-                          <Badge colorScheme="red" size="sm">
+                          <Badge colorPalette="red" size="sm">
                             SUSPENDED
                           </Badge>
                         )}
@@ -416,10 +406,7 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
 
         {/* Info Text */}
         <Text fontSize="xs" color="gray.500" textAlign="center">
-          {context === 'tow-request' 
-            ? 'This will create a chat for the tow request participants'
-            : 'Click on users to add them to the chat'
-          }
+          Click on users to add them to the chat
         </Text>
       </VStack>
 
@@ -429,10 +416,10 @@ const closeButtonColor = useColorModeValue('gray.500', 'gray.400');
             Cancel
           </Button>
           <Button 
-            colorScheme="blue" 
+            colorPalette="blue" 
             onClick={handleCreateChat}
             loading={isCreating}
-            disabled={selectedUsers.length === 0 && context !== 'tow-request'}
+            disabled={selectedUsers.length === 0}
           >
             {isCreating ? 'Creating...' : 'Create Chat'}
           </Button>

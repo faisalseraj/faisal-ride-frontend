@@ -344,7 +344,7 @@ export const AdminSubscriptionsTable = () => {
               <Button
                 size="sm"
                 variant="outline"
-                colorScheme="blue"
+                colorPalette="blue"
                 onClick={() => queryClient.invalidateQueries({ queryKey: ['admin-subscriptions'] })}
                 loading={isLoading}
               >
@@ -352,7 +352,7 @@ export const AdminSubscriptionsTable = () => {
                 Refresh
               </Button>
               {selectedSubscriptions.length > 0 && (
-                <Button size="sm" colorScheme="orange" onClick={handleBulkAction}>
+                <Button size="sm" colorPalette="orange" onClick={handleBulkAction}>
                   <Icon as={Edit} boxSize={4} mr={2} />
                   Bulk Action ({selectedSubscriptions.length})
                 </Button>
@@ -527,7 +527,7 @@ export const AdminSubscriptionsTable = () => {
           <Button variant="ghost" mr={3} onClick={onBulkActionClose}>
             Cancel
           </Button>
-          <Button colorScheme="orange" onClick={handleConfirmBulkAction} loading={bulkUpdateMutation.isPending}>
+          <Button colorPalette="orange" onClick={handleConfirmBulkAction} loading={bulkUpdateMutation.isPending}>
             Update {selectedSubscriptions.length} Subscriptions
           </Button>
         </MainFooter>
@@ -560,7 +560,7 @@ export const AdminSubscriptionsTable = () => {
             Cancel
           </Button>
           <Button
-            colorScheme="red"
+            colorPalette="red"
             onClick={handleConfirmDelete}
             loading={deleteMutation.isPending}
             loadingText="Deleting..."
@@ -644,7 +644,7 @@ export const AdminSubscriptionsTable = () => {
             Cancel
           </Button>
           <Button
-            colorScheme="blue"
+            colorPalette="blue"
             onClick={handleConfirmEdit}
             loading={updateMutation.isPending}
             loadingText="Updating..."
@@ -684,7 +684,7 @@ export const AdminSubscriptionsTable = () => {
             Cancel
           </Button>
           <Button
-            colorScheme="orange"
+            colorPalette="orange"
             onClick={handleConfirmCancel}
             loading={cancelMutation.isPending}
             loadingText="Canceling..."

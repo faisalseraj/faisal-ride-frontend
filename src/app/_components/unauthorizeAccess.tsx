@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Button, Heading, Text, VStack } from '@chakra-ui/react';
+import { Box, Heading, Text, VStack } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { getSelfFromCookies, useSelf } from '../_hooks/useSelf';
 
 import { Fragment } from 'react';
@@ -46,7 +47,7 @@ const UnauthorizedAccess = ({ allowedUserTypes, children }: { allowedUserTypes: 
           <Text fontSize="md" color="gray.600">
             You’ve tried to access a page you’re not authorized to view. Please return to a valid section of the application.
           </Text>
-          <Button colorScheme="red" onClick={handleRedirect}>
+          <Button colorPalette="red" onClick={handleRedirect}>
             Return Home
           </Button>
         </VStack>

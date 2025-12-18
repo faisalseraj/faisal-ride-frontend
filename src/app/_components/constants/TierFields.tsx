@@ -46,7 +46,7 @@ export const tierFields = [
       },
       {
         label: 'Free Tow Requests',
-        key: 'freeTowRequests',
+        key: 'freeRides',
         type: 'text',
         renderValue: (value: number) => (
           <Text fontSize="sm">
@@ -56,7 +56,7 @@ export const tierFields = [
       },
       {
         label: 'Additional Cost',
-        key: 'additionalTowCost',
+        key: 'additionalRideCost',
         type: 'text',
         renderValue: (value: number) => (
           <Text fontSize="sm">
@@ -95,7 +95,7 @@ export const tierFields = [
         type: 'text',
         renderValue: (value: boolean) => (
           <Badge
-            colorScheme={value ? 'green' : 'red'}
+            colorPalette={value ? 'green' : 'red'}
             variant="subtle"
             fontSize="xs"
           >
@@ -116,7 +116,7 @@ export const tierFields = [
 
                 size="sm"
                 variant="ghost"
-                colorScheme="blue"
+                colorPalette="blue"
                 onClick={() => onEdit(item)}
               >
                 <Edit size={14} />
@@ -126,7 +126,7 @@ export const tierFields = [
                 
                 size="sm"
                 variant="ghost"
-                colorScheme="red"
+                colorPalette="red"
                 onClick={() => onDelete(item.id)}
               >
                 <Trash2 size={14} />

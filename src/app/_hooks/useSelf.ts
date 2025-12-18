@@ -9,7 +9,7 @@ import { pick } from 'lodash';
 import { toaster } from '@/components/ui/toaster';
 
 let number = 0;
-const excludingScreens = ['/auth/sign-in', '/tow-invite', '/404', '/auth/signout', '/account-setup'];
+const excludingScreens = ['/auth/sign-in', '/tow-invite', '/404', '/auth/signout', '/account-setup', '/schedule-trip', 'auth/register', '/trips'];
 
 export const useSelf = () => {
   const pathname = usePathname();
@@ -18,10 +18,10 @@ export const useSelf = () => {
   const isLandingPage = pathname === '/';
   const { isLoading, isFetching, isSuccess, isError, data, error, refetch, isRefetching } = useQuery({
     queryKey: ['self'],
-    queryFn: async () => await getUserSelf(),
+    queryFn: async () => await getUserSelf(isPathSkipable.length > 0),
 
     staleTime: Infinity,
-    enabled: isPathSkipable.length === 0 && !isLandingPage,
+    enabled: !isLandingPage,
   });
   const onSuccess = useCallback(async () => {
     const response = data as any;
@@ -84,7 +84,7 @@ export const useSelf = () => {
     selfLoading: isLoading || isRefetching,
     selfFetching: isFetching,
     selfOnlyLoading: isLoading,
-    self: data,
+    self: {...data, id: data?._id},
     refetch: refetch,
     selfError: error,
     refreshSelf,

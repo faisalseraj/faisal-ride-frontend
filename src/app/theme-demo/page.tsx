@@ -225,10 +225,10 @@ export default function ThemeDemo() {
                 </HStack>
 
                 <HStack gap={4} wrap="wrap">
-                  <Badge colorScheme="blue">Blue Badge</Badge>
-                  <Badge colorScheme="green">Green Badge</Badge>
-                  <Badge colorScheme="red">Red Badge</Badge>
-                  <Badge colorScheme="purple">Purple Badge</Badge>
+                  <Badge colorPalette="blue">Blue Badge</Badge>
+                  <Badge colorPalette="green">Green Badge</Badge>
+                  <Badge colorPalette="red">Red Badge</Badge>
+                  <Badge colorPalette="purple">Purple Badge</Badge>
                 </HStack>
 
                 <HStack gap={4} wrap="wrap">
@@ -263,7 +263,7 @@ export default function ThemeDemo() {
               <ThemedHeading size="xl">Code & Text Elements</ThemedHeading>
 
               <VStack gap={4} align="stretch">
-                <Code colorScheme="blue" p={2} borderRadius="md">
+                <Code colorPalette="blue" p={2} borderRadius="md">
                   const theme = useThemeColors();
                 </Code>
 

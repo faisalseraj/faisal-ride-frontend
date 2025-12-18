@@ -11,10 +11,24 @@ export type UpdateRoleDTO = {
   description?: string;
 };
 
+export type CreateRoleDTO = {
+  name: string;
+  permissions: string[];
+  description?: string;
+};
+
 export const getAllRoles = async () => {
   return await call<IRole[]>({
     method: 'GET',
     path: `v1/roles`,
+  });
+};
+
+export const createRole = async (data: CreateRoleDTO) => {
+  return await call<IRole>({
+    method: 'POST',
+    path: `v1/roles`,
+    data,
   });
 };
 

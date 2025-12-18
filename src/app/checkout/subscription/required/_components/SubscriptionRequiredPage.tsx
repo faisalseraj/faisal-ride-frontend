@@ -150,7 +150,7 @@ export const SubscriptionRequiredPage = () => {
       <Box position="absolute" top={{ base: 4, sm: 6 }} right={{ base: 4, sm: 6 }} zIndex={10}>
         <ButtonComponent
           variant="outline"
-          colorScheme="gray"
+          colorPalette="gray"
           size={{ base: 'sm', sm: 'md' }}
           as={Link}
           href="/auth/signout"
@@ -331,7 +331,7 @@ export const SubscriptionRequiredPage = () => {
                               Free tow requests:
                             </Text>
                             <Text fontWeight="semibold" color={headingColor} fontSize={{ base: 'xs', sm: 'sm' }}>
-                              {tier.freeTowRequests}
+                              {tier.freeRides}
                             </Text>
                           </HStack>
                           <HStack justify="space-between">
@@ -339,7 +339,7 @@ export const SubscriptionRequiredPage = () => {
                               Additional cost:
                             </Text>
                             <Text fontWeight="semibold" color={headingColor} fontSize={{ base: 'xs', sm: 'sm' }}>
-                              ${tier.additionalTowCost}
+                              ${tier.additionalRideCost}
                             </Text>
                           </HStack>
                         </VStack>
@@ -383,7 +383,7 @@ export const SubscriptionRequiredPage = () => {
                       <CardFooter pt={4} px={0}>
                         <ButtonComponent
                           className={isSelected ? 'gradient-btn' : 'btn-gray'}
-                          colorScheme={isSelected ? 'blue' : 'gray'}
+                          colorPalette={isSelected ? 'blue' : 'gray'}
                           variant={isSelected ? 'solid' : 'outline'}
                           size={{ base: 'md', sm: 'lg' }}
                           px={{ base: 3, sm: 4 }}
@@ -446,7 +446,7 @@ export const SubscriptionRequiredPage = () => {
             </Text>
             <ButtonComponent
               variant="outline"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={() => router.push('/auth/contact-support')}
               size={{ base: 'sm', sm: 'md' }}
               px={{ base: 4, sm: 6 }}
@@ -493,7 +493,7 @@ export const SubscriptionRequiredPage = () => {
                     Free tow requests:
                   </Text>
                   <Text fontWeight="bold" color={headingColor} fontSize={{ base: 'xs', sm: 'sm' }}>
-                    {tierToConfirm.freeTowRequests}
+                    {tierToConfirm.freeRides}
                   </Text>
                 </HStack>
 
@@ -507,7 +507,7 @@ export const SubscriptionRequiredPage = () => {
                     Additional tow cost:
                   </Text>
                   <Text fontWeight="bold" color={headingColor} fontSize={{ base: 'xs', sm: 'sm' }}>
-                    ${tierToConfirm.additionalTowCost}
+                    ${tierToConfirm.additionalRideCost}
                   </Text>
                 </HStack>
               </VStack>
@@ -595,7 +595,7 @@ export const SubscriptionRequiredPage = () => {
             Cancel
           </ButtonComponent>
           <ButtonComponent
-            colorScheme={isTermsAccepted ? 'blue' : 'gray'}
+            colorPalette={isTermsAccepted ? 'blue' : 'gray'}
             _hover={{
               transform: { base: 'none', sm: 'translateY(-2px)' },
               boxShadow: 'lg',

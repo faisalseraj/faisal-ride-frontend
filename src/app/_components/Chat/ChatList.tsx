@@ -259,7 +259,7 @@ const ChatList: React.FC<ChatListProps> = ({ onRoomSelect }) => {
                 </Text>
                 {room.unreadCount > 0 && (
                   <Badge 
-                    colorScheme="blue" 
+                    colorPalette="blue" 
                     variant="solid" 
                     fontSize="xs"
                     borderRadius="full"
@@ -308,7 +308,7 @@ const ChatList: React.FC<ChatListProps> = ({ onRoomSelect }) => {
 
               {/* Room Type Badge */}
               <Badge
-                colorScheme={
+                colorPalette={
                   room.type === 'direct' ? 'blue' : 
                   room.type === 'group' ? 'green' : 'orange'
                 }

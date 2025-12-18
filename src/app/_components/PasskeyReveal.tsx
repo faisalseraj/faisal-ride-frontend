@@ -94,7 +94,7 @@ export const PasskeyReveal = ({ pspId, towCompanyId, companyName }: PasskeyRevea
 
   return (
     <>
-      <IconButton size="sm" variant="outline" colorScheme="blue" onClick={() => setOpen(true)}>
+      <IconButton size="sm" variant="outline" colorPalette="blue" onClick={() => setOpen(true)}>
         <Eye size={16} style={{ marginRight: '8px' }} />
       </IconButton>
       <DialogComponent
@@ -133,12 +133,12 @@ export const PasskeyReveal = ({ pspId, towCompanyId, companyName }: PasskeyRevea
                         >
                           {copiedIndex === index ? <Check size={16} /> : <Copy size={16} />}
                         </IconButton>
-                        {self?.userType === 'admin' && (
+                        {self?.userType === 'admin' && passkey.pspId && passkey.towCompanyId && typeof passkey.towCompanyId === 'string' && (
                           <Button
                             size="sm"
-                            colorScheme="red"
+                            colorPalette="red"
                             variant="outline"
-                            onClick={() => handleDeletePasskey(passkey.pspId, passkey.towCompanyId)}
+                            onClick={() => handleDeletePasskey(passkey.pspId!, passkey.towCompanyId as string)}
                             loading={deletePasskeyMutation.isPending}
                           >
                             Delete
@@ -203,7 +203,7 @@ export const PasskeyReveal = ({ pspId, towCompanyId, companyName }: PasskeyRevea
           <Button onClick={onDeleteClose}>
             Cancel
           </Button>
-          <Button colorScheme="red" onClick={confirmDeletePasskey} ml={3}>
+          <Button colorPalette="red" onClick={confirmDeletePasskey} ml={3}>
             Delete
           </Button>
         </MainFooter>

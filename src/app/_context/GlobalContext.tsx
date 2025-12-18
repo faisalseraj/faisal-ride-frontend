@@ -1,13 +1,10 @@
 'use client';
 
-import { Center, Progress } from '@chakra-ui/react';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 
-import { PasswordAndNameSetup } from '../_components/Shared/PasswordAndNameSetup';
 import { SplashScreen } from '../_components/SplashScreen';
 import { useGlobalHighlight } from '../_hooks/useGlobalHighlight';
-import { usePathname } from 'next/navigation';
-import { useSearchParamsUpdate } from '../_hooks/useQueryParams';
+import { useSearchParams } from 'next/navigation';
 import { useSelf } from '../_hooks/useSelf';
 import { useSyncLocation } from '../_components/maps/useSyncLocation';
 
@@ -22,34 +19,51 @@ const GlobalContext = createContext<GlobalContext>({
 });
 
 const GlobalContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { selfOnlyLoading, self } = useSelf();
-  const pathname = usePathname();
-  const { getParam } = useSearchParamsUpdate();
-  const [globalSearch, setGlobalSearch] = useState(getParam('search') || '');
+  const { selfOnlyLoading } = useSelf();
+  const searchParams = useSearchParams();
+  const [globalSearch, setGlobalSearch] = useState('');
+  const isInitialized = useRef(false);
+  
+  // Initialize globalSearch from URL params only once on mount
+  useEffect(() => {
+    if (!isInitialized.current) {
+      const searchParam = searchParams?.get('search');
+      if (searchParam) {
+        setGlobalSearch(searchParam);
+      }
+      isInitialized.current = true;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run once on mount - searchParams intentionally excluded to prevent re-renders
+
+  // Sync globalSearch with URL params when they change externally (but not from our own updates)
+  const prevSearchParamRef = useRef<string>('');
+  useEffect(() => {
+    if (isInitialized.current) {
+      const searchParam = searchParams?.get('search') || '';
+      // Only update if the actual search value changed, not just the searchParams object
+      if (prevSearchParamRef.current !== searchParam) {
+        prevSearchParamRef.current = searchParam;
+        setGlobalSearch(searchParam);
+      }
+    }
+  }, [searchParams]); // Only depend on searchParams, not globalSearch to avoid loops
+
   useGlobalHighlight(globalSearch as string);
   useSyncLocation();
-  console.log(self, 'self');
-  const hasToBEShown =
-    !pathname.startsWith('/auth') &&
-    !pathname.startsWith('/404') &&
-    !pathname.startsWith('/tow-invite') &&
-    !pathname.includes('new') &&
-    self?.id
-      ? self?.isDefaultPassword &&
-        (self?.userType === 'parking-spaces-provider-employee' ||
-          self?.userType === 'parking-spaces-provider-manager' ||
-          self?.userType === 'parking-spaces-provider-owner' ||
-          self?.userType === 'tow-requester')
-      : false;
+
+  // Memoize context value to prevent unnecessary re-renders of consumers
+  const contextValue = useMemo(
+    () => ({
+      globalSearch,
+      setGlobalSearch,
+    }),
+    [globalSearch]
+  );
+
   return (
-    <GlobalContext.Provider
-      value={{
-        globalSearch,
-        setGlobalSearch,
-      }}
-    >
+    <GlobalContext.Provider value={contextValue}>
       {selfOnlyLoading && <SplashScreen isLoading={selfOnlyLoading} message="Loading your parking experience..." />}
-      {hasToBEShown ? <PasswordAndNameSetup key={self?.firstName + self?.lastName! + self?.phoneNumber} /> : null}
       {children}
     </GlobalContext.Provider>
   );

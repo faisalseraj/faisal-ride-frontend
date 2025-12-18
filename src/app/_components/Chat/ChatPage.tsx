@@ -35,13 +35,13 @@ interface ChatPageProps {
 }
 
 const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
-  const { currentRoom, setCurrentRoom, createRoom, createTowRequestChat, isLoading, error, clearError, refetchRooms } = useChatContext();
+  const { currentRoom, setCurrentRoom, createRoom, isLoading, error, clearError, refetchRooms } = useChatContext();
   const router = useRouter();
   const { self } = useSelf();
   const { open: isUserSelectionOpen, onOpen: onUserSelectionOpen, onClose: onUserSelectionClose } = useDisclosure();
   const { open: isEnhancedCreateOpen, onOpen: onEnhancedCreateOpen, onClose: onEnhancedCreateClose } = useDisclosure();
-  const [createContext, setCreateContext] = useState<'general' | 'tow-request'>('general');
-  const [towRequestId, setTowRequestId] = useState<string | undefined>();
+  const [createContext, setCreateContext] = useState<'general' | 'trip'>('general');
+  const [tripId, setTripId] = useState<string | undefined>();
   const [showChatList, setShowChatList] = useState(true);
   
   // Mark all rooms as read mutation
@@ -105,13 +105,13 @@ const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
 
   const handleCreateGeneralChat = () => {
     setCreateContext('general');
-    setTowRequestId(undefined);
+    setTripId(undefined);
     onEnhancedCreateOpen();
   };
 
-  const handleCreateTowRequestChat = (requestId?: string) => {
-    setCreateContext('tow-request');
-    setTowRequestId(requestId);
+  const handleCreateTripChat = (tripIdParam?: string) => {
+    setCreateContext('trip');
+    setTripId(tripIdParam);
     onEnhancedCreateOpen();
   };
 
@@ -327,7 +327,7 @@ const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
                     aria-label="Mark all as read"
                     size="sm"
                     variant="ghost"
-                    colorScheme="green"
+                    colorPalette="green"
                     onClick={handleMarkAllAsRead}
                     title="Mark all conversations as read"
                     loading={markAllRoomsAsReadMutation.isPending}
@@ -343,7 +343,7 @@ const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
                     aria-label="Create new chat"
                     size="sm"
                     variant="ghost"
-                    colorScheme="blue"
+                    colorPalette="blue"
                     onClick={handleCreateGeneralChat}
                     title="Create new chat"
                   >
@@ -353,8 +353,8 @@ const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
                     aria-label="Create tow request chat"
                     size="sm"
                     variant="ghost"
-                    colorScheme="gray"
-                    onClick={() => handleCreateTowRequestChat('sample-tow-request-id')}
+                    colorPalette="gray"
+                    onClick={() => handleCreateTripChat('sample-trip-id')}
                     title="Create tow request chat"
                   >
                     <MessageCircle size={isMobile ? 14 : 16} />
@@ -420,7 +420,7 @@ const ChatPage: React.FC<ChatPageProps> = ({ onRoomSelect }) => {
         onClose={onEnhancedCreateClose}
         onChatCreated={handleChatCreated}
         context={createContext}
-        towRequestId={towRequestId}
+        tripId={tripId}
       />
 
       {/* User Selection Modal for Admin */}

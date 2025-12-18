@@ -88,6 +88,7 @@ export const call = async <T>(options: {
   serverSide?: boolean;
   isCompletePath?: boolean;
   additionalHeaders?: any;
+  noAuthCheck?: boolean;
 }): Promise<T | null> => {
   const headers = new Headers();
   if (!options?.noHeaders) {
@@ -151,7 +152,7 @@ export const call = async <T>(options: {
     if (res.status === 204) {
       return null;
     }
-    if (res.status === 401) {
+    if (res.status === 401 && !options?.noAuthCheck) {
       if (!options?.serverSide) {
         if (window?.location?.href?.includes('/auth/')) {
         } else {

@@ -1,5 +1,7 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 
+import { buttonRecipe } from "./button";
+
 /**
  * Faisal Ride Theme Configuration
  * 
@@ -88,6 +90,21 @@ const config = defineConfig({
           900: { value: "#003D33" },
           950: { value: "#002E26" },
         },
+        
+        // Teal alias (commonly used colorScheme)
+        teal: {
+          50: { value: "#E0F2F1" },
+          100: { value: "#B2DFDB" },
+          200: { value: "#80CBC4" },
+          300: { value: "#4DB6AC" },
+          400: { value: "#26A69A" },
+          500: { value: "#00796B" },
+          600: { value: "#00695C" },
+          700: { value: "#005A4F" },
+          800: { value: "#004D40" },
+          900: { value: "#003D33" },
+          950: { value: "#002E26" },
+        },
 
         // Success colors
         success: {
@@ -132,6 +149,36 @@ const config = defineConfig({
           800: { value: "#991b1b" },
           900: { value: "#7f1d1d" },
           950: { value: "#450a0a" },
+        },
+        
+        // Red alias (commonly used colorScheme)
+        red: {
+          50: { value: "#fef2f2" },
+          100: { value: "#fee2e2" },
+          200: { value: "#fecaca" },
+          300: { value: "#fca5a5" },
+          400: { value: "#f87171" },
+          500: { value: "#ef4444" },
+          600: { value: "#dc2626" },
+          700: { value: "#b91c1c" },
+          800: { value: "#991b1b" },
+          900: { value: "#7f1d1d" },
+          950: { value: "#450a0a" },
+        },
+        
+        // Green alias (commonly used colorScheme)
+        green: {
+          50: { value: "#f0fdf4" },
+          100: { value: "#dcfce7" },
+          200: { value: "#bbf7d0" },
+          300: { value: "#86efac" },
+          400: { value: "#4ade80" },
+          500: { value: "#22c55e" },
+          600: { value: "#16a34a" },
+          700: { value: "#15803d" },
+          800: { value: "#166534" },
+          900: { value: "#14532d" },
+          950: { value: "#052e16" },
         },
 
         // Info colors
@@ -323,14 +370,14 @@ const config = defineConfig({
           },
           border: { 
             value: { 
-              base: "{colors.gray.300}", 
-              _dark: "{colors.gray.600}" 
+              base: 'unset', 
+              _dark: 'unset' 
             } 
           },
           borderFocus: { 
             value: { 
-              base: "{colors.primary.500}", 
-              _dark: "{colors.primary.400}" 
+              base: 'unset', 
+              _dark: 'unset' 
             } 
           },
           placeholder: { 
@@ -424,7 +471,12 @@ const config = defineConfig({
         },
       },
     },
+    recipes: {
+      button: buttonRecipe,
+    },
   },
 });
 
-export default createSystem(defaultConfig, config);
+// Create system - our config will override defaults
+const system = createSystem(defaultConfig, config);
+export default system;

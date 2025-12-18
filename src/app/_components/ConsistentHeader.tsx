@@ -1,14 +1,12 @@
 'use client';
 
-import { Box, Container, HStack, Heading, IconButton, Spinner, Text, useBreakpointValue } from '@chakra-ui/react';
+import { Box, Container, HStack, Heading, IconButton, Text, useBreakpointValue } from '@chakra-ui/react';
 import { Fragment, Suspense, useMemo } from 'react';
 import { useColorMode, useColorModeValue } from '@/components/ui/color-mode';
 
-import { ActiveTowRequestAlert } from './Shared/ActiveTowRequestAlert';
 import { EmailVerificationBanner } from './Shared/EmailVerificationBanner';
 // Import icons separately since they can't be dynamically imported
 import { Menu } from 'lucide-react';
-import { PendingTowInviteAlert } from './Shared/PendingTowInviteAlert';
 import { PhoneVerificationBanner } from './Shared/PhoneVerificationBanner';
 import { SubscriptionHeaderAlert } from './Shared/SubscriptionHeaderAlert';
 import dynamic from 'next/dynamic';
@@ -244,8 +242,6 @@ export const ConsistentHeader = ({ onMenuToggle, showMenuButton = false, childre
           <EmailVerificationBanner />
           <PhoneVerificationBanner />
           <SubscriptionHeaderAlert />
-          <PendingTowInviteAlert />
-          <ActiveTowRequestAlert />
         </Suspense>
       </Box>
     </Fragment>

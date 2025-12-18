@@ -1,6 +1,7 @@
 'use client'
 
-import { Box, Button, Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { useMemo, useState } from 'react';
 
 import { AdminAuthScreen } from '../Signin/CentralizedSignIn';

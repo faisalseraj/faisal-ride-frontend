@@ -237,7 +237,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
       {/* Bottom Branding */}
       <Box position="absolute" bottom="20px" left="50%" transform="translateX(-50%)" opacity={0.6}>
         <Text fontSize="xs" color={subTextColor} textAlign="center">
-          Powered by Advanced Parking Solutions
+          Powered by Faisal Ride IT Solutions
         </Text>
       </Box>
     </Box>

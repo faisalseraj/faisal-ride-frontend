@@ -4,10 +4,10 @@ export const logoURL = (url: string) =>
 export const AdminLoginLogo = () => {
   return (
     <Image
-      src={`${logoURL('logo.svg')}`}
+      src={`${logoURL('faisal_ride_logo_2.svg')}`}
       alt="Logo goes here"
-      width={{ md: '420px', base: '200px' }}
-      height={{ md: '340px', base: '85px' }}
+      width={{ md: '600px', base: '150px' }}
+      height={{ md: '100px', base: '100px' }}
     />
   );
 };

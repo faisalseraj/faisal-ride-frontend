@@ -11,12 +11,20 @@ export const getUser = async (id: string) => {
   });
 };
 
-export const getUserSelf = async () => {
+export const getUserSelf = async (isPathSkipable?: boolean) => {
   return await call<User & { code?: number; message?: string }>({
     method: 'GET',
     path: 'v1/self',
+    noAuthCheck: isPathSkipable,
   });
 };
+
+export interface SyncLocationData {
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+}
 
 export const syncLocation = async (data: any) => {
   return await call<User & { code?: number; message?: string }>({
@@ -80,9 +88,10 @@ export const loginWithEmailAndOtp = async (data: { email: string; password: stri
 export interface IRegisterUser {
   email: string;
   password: string;
-  firstName: string;
-  lastName: string;
-  userType: string;
+  firstName?: string;
+  lastName?: string;
+  phoneNumber?: string;
+  userType?: string;
 }
 export const registerUser = async (data: IRegisterUser) => {
   return await call<{
@@ -91,6 +100,7 @@ export const registerUser = async (data: IRegisterUser) => {
     message: string;
     multiLangMessage: string;
     attempts: number;
+    user?: User;
   }>({
     method: 'POST',
     path: 'v1/auth/register',

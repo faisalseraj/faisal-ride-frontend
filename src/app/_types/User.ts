@@ -131,6 +131,30 @@ export interface User {
   webToken?: string;
   isOnline?: boolean;
   avgRating?: string;
+  // Rider Specific
+  vehicle?: {
+    make?: string;
+    model?: string;
+    year?: number;
+    color?: string;
+    licensePlate?: string;
+    seats?: number;
+  };
+  ridePreferences?: {
+    smokingAllowed?: boolean;
+    petsAllowed?: boolean;
+    musicAllowed?: boolean;
+    chatPreference?: 'quiet' | 'friendly' | 'any';
+    genderPreference?: 'male' | 'female' | 'any';
+  };
+  totalRides?: number;
+  totalTripsPosted?: number;
+  isDriverVerified?: boolean;
+  driversLicense?: {
+    number?: string;
+    expiryDate?: string;
+    isVerified?: boolean;
+  };
   company?: {
     companyName: string;
     businessPhoneNumber?: string;

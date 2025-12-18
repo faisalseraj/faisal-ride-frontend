@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Button, HStack, Text } from '@chakra-ui/react';
+import { Box, HStack, Text } from '@chakra-ui/react';
 
 import ButtonComponent from '@/components/Buttons/Button';
 import { MapPin } from 'lucide-react';

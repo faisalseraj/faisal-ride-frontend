@@ -3,7 +3,7 @@ import { ConditionalValue, Tabs } from '@chakra-ui/react';
 import { ReactElement, ReactNode } from 'react';
 
 type TabItem = {
-  title: string;
+  title: string | ReactNode;
   value: string;
   icon?: ReactNode;
   content: ReactNode;
@@ -30,7 +30,7 @@ const CustomTabs = ({ items, variant = 'outline', onChangeHandler, ...rest }: Cu
             {...(onChangeHandler ? { onClick: () => (item.disabled ? null : onChangeHandler(item.value)) } : {})}
           >
             {item.icon && <span style={{ marginRight: '0.5rem' }}>{item.icon}</span>}
-            {item.title}
+            {typeof item.title === 'string' ? item.title : <>{item.title}</>}
           </Tabs.Trigger>
         ))}
       </Tabs.List>

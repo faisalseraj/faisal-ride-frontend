@@ -99,7 +99,6 @@ export const LightMode = React.forwardRef<HTMLSpanElement, SpanProps>(
         display="contents"
         className="chakra-theme light"
         colorPalette="gray"
-        colorScheme="light"
         ref={ref}
         {...props}
       />
@@ -115,7 +114,6 @@ export const DarkMode = React.forwardRef<HTMLSpanElement, SpanProps>(
         display="contents"
         className="chakra-theme dark"
         colorPalette="gray"
-        colorScheme="dark"
         ref={ref}
         {...props}
       />

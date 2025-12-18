@@ -15,7 +15,7 @@ import { useColorModeValue } from '@/components/ui/color-mode';
 interface DialogProps {
   isOpen: boolean;
   onOpenChange: (details: any) => void;
-  title: string;
+  title: string | React.ReactNode;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'xs' | 'cover' | 'full';
 }

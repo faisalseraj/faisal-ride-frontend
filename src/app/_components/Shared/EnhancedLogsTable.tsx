@@ -282,7 +282,7 @@ export default function EnhancedLogsTable() {
             >
               Clear Filters
             </Button>
-            <Button size="sm" colorScheme="blue" onClick={() => refetch()}>
+            <Button size="sm" colorPalette="blue" onClick={() => refetch()}>
               Refresh
             </Button>
           </HStack>
@@ -315,7 +315,7 @@ export default function EnhancedLogsTable() {
                         Priority
                       </Text>
                       <Badge
-                        colorScheme={
+                        colorPalette={
                           logItem.metadata.priority === 'high' || logItem.metadata.priority === 'critical'
                             ? 'red'
                             : logItem.metadata.priority === 'medium'
@@ -332,7 +332,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Category
                       </Text>
-                      <Badge colorScheme="cyan">{logItem.metadata.category}</Badge>
+                      <Badge colorPalette="cyan">{logItem.metadata.category}</Badge>
                     </GridItem>
                   )}
                   {logItem.metadata.action && (
@@ -340,7 +340,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Action
                       </Text>
-                      <Badge colorScheme="purple">{logItem.metadata.action}</Badge>
+                      <Badge colorPalette="purple">{logItem.metadata.action}</Badge>
                     </GridItem>
                   )}
                   {logItem.metadata.version && (
@@ -396,7 +396,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Event Type
                       </Text>
-                      <Badge colorScheme="blue" fontSize="xs">
+                      <Badge colorPalette="blue" fontSize="xs">
                         {logItem.enhancedMetadata.eventType}
                       </Badge>
                     </GridItem>
@@ -406,7 +406,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Live Mode
                       </Text>
-                      <Badge colorScheme={logItem.enhancedMetadata.livemode ? 'red' : 'green'} fontSize="xs">
+                      <Badge colorPalette={logItem.enhancedMetadata.livemode ? 'red' : 'green'} fontSize="xs">
                         {logItem.enhancedMetadata.livemode ? 'Live' : 'Test'}
                       </Badge>
                     </GridItem>
@@ -434,7 +434,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Category
                       </Text>
-                      <Badge colorScheme="cyan" fontSize="xs">
+                      <Badge colorPalette="cyan" fontSize="xs">
                         {logItem.enhancedMetadata.category}
                       </Badge>
                     </GridItem>
@@ -444,7 +444,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Action
                       </Text>
-                      <Badge colorScheme="purple" fontSize="xs">
+                      <Badge colorPalette="purple" fontSize="xs">
                         {logItem.enhancedMetadata.action}
                       </Badge>
                     </GridItem>
@@ -455,7 +455,7 @@ export default function EnhancedLogsTable() {
                         Priority
                       </Text>
                       <Badge
-                        colorScheme={
+                        colorPalette={
                           logItem.enhancedMetadata.priority === 'high' || logItem.enhancedMetadata.priority === 'critical'
                             ? 'red'
                             : logItem.enhancedMetadata.priority === 'medium'
@@ -473,7 +473,7 @@ export default function EnhancedLogsTable() {
                       <Text fontSize="sm" fontWeight="medium" color={subTextColor}>
                         Error Type
                       </Text>
-                      <Badge colorScheme="red" fontSize="xs">
+                      <Badge colorPalette="red" fontSize="xs">
                         {logItem.enhancedMetadata.errorType}
                       </Badge>
                     </GridItem>
@@ -510,7 +510,7 @@ export default function EnhancedLogsTable() {
                         fontSize="xs"
                         maxH="150px"
                         overflow="auto"
-                        colorScheme="red"
+                        colorPalette="red"
                       >
                         {logItem.enhancedMetadata.error}
                       </Code>
@@ -574,7 +574,7 @@ export default function EnhancedLogsTable() {
                   fontSize="xs"
                   maxH="200px"
                   overflow="auto"
-                  colorScheme="red"
+                  colorPalette="red"
                 >
                   {JSON.stringify(logItem.errorDetails, null, 2)}
                 </Code>
@@ -689,7 +689,7 @@ export default function EnhancedLogsTable() {
                     <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                       Status
                     </Text>
-                    <Badge colorScheme={logDetails.status === 'LOGIN_SUCCESS' ? 'green' : 'red'} fontSize="xs">
+                    <Badge colorPalette={logDetails.status === 'LOGIN_SUCCESS' ? 'green' : 'red'} fontSize="xs">
                       {logDetails.status?.replace(/_/g, ' ')}
                     </Badge>
                   </GridItem>
@@ -698,7 +698,7 @@ export default function EnhancedLogsTable() {
                       Priority
                     </Text>
                     <Badge
-                      colorScheme={
+                      colorPalette={
                         logDetails.eventDetails?.priority === 'high' || logDetails.eventDetails?.priority === 'critical'
                           ? 'red'
                           : logDetails.eventDetails?.priority === 'medium'
@@ -744,7 +744,7 @@ export default function EnhancedLogsTable() {
                       <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                         User Type
                       </Text>
-                      <Badge colorScheme="blue" fontSize="xs">
+                      <Badge colorPalette="blue" fontSize="xs">
                         {logDetails.userInfo.userType}
                       </Badge>
                     </GridItem>
@@ -783,7 +783,7 @@ export default function EnhancedLogsTable() {
                         <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                           User Type
                         </Text>
-                        <Badge colorScheme="purple" fontSize="xs">
+                        <Badge colorPalette="purple" fontSize="xs">
                           {logDetails.affectedUserInfo.userType}
                         </Badge>
                       </GridItem>
@@ -833,7 +833,7 @@ export default function EnhancedLogsTable() {
                     <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                       Category
                     </Text>
-                    <Badge colorScheme="cyan" fontSize="xs">
+                    <Badge colorPalette="cyan" fontSize="xs">
                       {logDetails.eventDetails?.category || 'general'}
                     </Badge>
                   </GridItem>
@@ -841,7 +841,7 @@ export default function EnhancedLogsTable() {
                     <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                       Action
                     </Text>
-                    <Badge colorScheme="purple" fontSize="xs">
+                    <Badge colorPalette="purple" fontSize="xs">
                       {logDetails.eventDetails?.action || 'unknown'}
                     </Badge>
                   </GridItem>
@@ -893,7 +893,7 @@ export default function EnhancedLogsTable() {
                           <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                             Event Type
                           </Text>
-                          <Badge colorScheme="blue" fontSize="xs">
+                          <Badge colorPalette="blue" fontSize="xs">
                             {logDetails.metadata.eventType}
                           </Badge>
                         </GridItem>
@@ -903,7 +903,7 @@ export default function EnhancedLogsTable() {
                           <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                             Live Mode
                           </Text>
-                          <Badge colorScheme={logDetails.metadata.livemode ? 'red' : 'green'} fontSize="xs">
+                          <Badge colorPalette={logDetails.metadata.livemode ? 'red' : 'green'} fontSize="xs">
                             {logDetails.metadata.livemode ? 'Live' : 'Test'}
                           </Badge>
                         </GridItem>
@@ -929,7 +929,7 @@ export default function EnhancedLogsTable() {
                           <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                             Category
                           </Text>
-                          <Badge colorScheme="cyan" fontSize="xs">
+                          <Badge colorPalette="cyan" fontSize="xs">
                             {logDetails.metadata.category}
                           </Badge>
                         </GridItem>
@@ -939,7 +939,7 @@ export default function EnhancedLogsTable() {
                           <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                             Action
                           </Text>
-                          <Badge colorScheme="purple" fontSize="xs">
+                          <Badge colorPalette="purple" fontSize="xs">
                             {logDetails.metadata.action}
                           </Badge>
                         </GridItem>
@@ -950,7 +950,7 @@ export default function EnhancedLogsTable() {
                             Priority
                           </Text>
                           <Badge
-                            colorScheme={
+                            colorPalette={
                               logDetails.metadata.priority === 'high' || logDetails.metadata.priority === 'critical'
                                 ? 'red'
                                 : logDetails.metadata.priority === 'medium'
@@ -968,7 +968,7 @@ export default function EnhancedLogsTable() {
                           <Text fontWeight="medium" fontSize="sm" color={subTextColor}>
                             Error Type
                           </Text>
-                          <Badge colorScheme="red" fontSize="xs">
+                          <Badge colorPalette="red" fontSize="xs">
                             {logDetails.metadata.errorType}
                           </Badge>
                         </GridItem>
@@ -1043,7 +1043,7 @@ export default function EnhancedLogsTable() {
                             fontSize="xs"
                             maxH="150px"
                             overflow="auto"
-                            colorScheme="red"
+                            colorPalette="red"
                           >
                             {logDetails.metadata.error}
                           </Code>

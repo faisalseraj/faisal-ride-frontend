@@ -1,4 +1,5 @@
-import { Badge, Box, Button, HStack, Text } from '@chakra-ui/react';
+import { Badge, Box, HStack, Text } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 
 import { Tooltip } from '@/components/ui/tooltip';
 import { format } from 'date-fns';
@@ -117,7 +118,7 @@ export const enhancedLogFields = () => [
         key: 'eventType', 
         type: 'text',
         renderValue: (value: string) => (
-          <Badge colorScheme={getEventTypeColor(value)} size="sm">
+          <Badge colorPalette={getEventTypeColor(value)} size="sm">
             {value?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
           </Badge>
         )
@@ -128,7 +129,7 @@ export const enhancedLogFields = () => [
         type: 'text',
         renderValue: (value: string) => (
           <Badge 
-            colorScheme="purple" 
+            colorPalette="purple" 
             size="sm"
             fontWeight="bold"
             textTransform="uppercase"
@@ -142,7 +143,7 @@ export const enhancedLogFields = () => [
         key: 'status', 
         type: 'text',
         renderValue: (value: string) => (
-          <Badge colorScheme={getStatusColor(value || 'NA')} size="sm">
+          <Badge colorPalette={getStatusColor(value || 'NA')} size="sm">
             {value || 'NA'}
           </Badge>
         )
@@ -152,7 +153,7 @@ export const enhancedLogFields = () => [
         key: 'metadata.priority', 
         type: 'text',
         renderValue: (value: string) => value ? (
-          <Badge colorScheme={getPriorityColor(value)} size="sm">
+          <Badge colorPalette={getPriorityColor(value)} size="sm">
             {value}
           </Badge>
         ) : null
@@ -162,7 +163,7 @@ export const enhancedLogFields = () => [
         key: 'metadata.category', 
         type: 'text',
         renderValue: (value: string) => value ? (
-          <Badge colorScheme={getCategoryColor(value)} size="sm">
+          <Badge colorPalette={getCategoryColor(value)} size="sm">
             {value}
           </Badge>
         ) : null
@@ -212,7 +213,7 @@ export const logStatisticsFields = () => [
         key: 'change', 
         type: 'text',
         renderValue: (value: any) => (
-          <Badge colorScheme={value > 0 ? 'green' : value < 0 ? 'red' : 'gray'} size="sm">
+          <Badge colorPalette={value > 0 ? 'green' : value < 0 ? 'red' : 'gray'} size="sm">
             {value > 0 ? '+' : ''}{value}%
           </Badge>
         )

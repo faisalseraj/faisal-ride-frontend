@@ -494,7 +494,7 @@ export const CustomTable = ({
                         aria-label="Toggle accordion"
                         onClick={() => onAccordionToggle(item)}
                         variant="ghost"
-                        colorScheme="gray"
+                        colorPalette="gray"
                         size="sm"
                         _hover={{
                           bg: accordionHoverBg,
@@ -756,7 +756,7 @@ export const CustomTable = ({
                                 aria-label="Toggle accordion"
                                 onClick={() => onAccordionToggle(item)}
                                 variant="ghost"
-                                colorScheme="gray"
+                                colorPalette="gray"
                                 size="sm"
                                 _hover={{
                                   bg: accordionHoverBg,

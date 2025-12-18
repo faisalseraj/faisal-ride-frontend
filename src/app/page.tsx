@@ -11,6 +11,7 @@ import { LandingTestimonials } from '@/app/_components/landing/LandingTestimonia
 import { LandingTrips } from '@/app/_components/landing/LandingTrips';
 import { PageSEO } from '@/app/_components/SEO/PageSEO';
 import { getPricingData } from '@/app/_utils/pricingData';
+import { getCurrency } from '@/app/_utils/currency';
 
 interface LandingPageProps {
   pricingData: ITier[];
@@ -52,7 +53,7 @@ export default async function LandingPage() {
           offers: {
             '@type': 'Offer',
             price: '0',
-            priceCurrency: 'USD',
+            priceCurrency: getCurrency(),
           },
         }}
       />
@@ -61,7 +62,7 @@ export default async function LandingPage() {
         <LandingHeader />
         <LandingHero />
         <LandingFeatures />
-        <LandingTrips />
+        {/* <LandingTrips /> */}
         <LandingPricing staticTiers={pricingData} />
         <LandingTestimonials />
         <LandingCTA />

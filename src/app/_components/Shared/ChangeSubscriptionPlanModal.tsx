@@ -167,7 +167,7 @@ export const ChangeSubscriptionPlanModal = ({
                             {formatPriceWithInterval((currentSubscription.tierId as any).price, (currentSubscription.tierId as any).billingInterval)}
                           </Text>
                         </VStack>
-                        <Badge colorScheme="green">Current</Badge>
+                        <Badge colorPalette="green">Current</Badge>
                       </Flex>
                     </CardBody>
                   </Card.Root>
@@ -206,7 +206,7 @@ export const ChangeSubscriptionPlanModal = ({
                                     <Text fontWeight="bold" color={headingColor}>
                                       {tier.name}
                                     </Text>
-                                    <Badge colorScheme="green" size="sm">Upgrade</Badge>
+                                    <Badge colorPalette="green" size="sm">Upgrade</Badge>
                                   </Flex>
                                   <Text fontSize="sm" color={textColor}>
                                     {formatPriceWithInterval(tier.price, tier.billingInterval)}
@@ -254,7 +254,7 @@ export const ChangeSubscriptionPlanModal = ({
                                     <Text fontWeight="bold" color={headingColor}>
                                       {tier.name}
                                     </Text>
-                                    <Badge colorScheme="orange" size="sm">Downgrade</Badge>
+                                    <Badge colorPalette="orange" size="sm">Downgrade</Badge>
                                   </Flex>
                                   <Text fontSize="sm" color={textColor}>
                                     {formatPriceWithInterval(tier.price, tier.billingInterval)}
@@ -283,7 +283,7 @@ export const ChangeSubscriptionPlanModal = ({
               Cancel
             </ButtonComponent>
             <ButtonComponent
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={handleConfirmChangeTier}
               loading={changeTierMutation.isPending}
               disabled={!selectedTierId}
@@ -401,7 +401,7 @@ export const ChangeSubscriptionPlanModal = ({
               Cancel
             </ButtonComponent>
             <ButtonComponent
-              colorScheme={pendingTierChange && currentSubscription && availableTiers ? 
+              colorPalette={pendingTierChange && currentSubscription && availableTiers ? 
                 (availableTiers.find((t) => t.id === pendingTierChange)?.price || 0) > (currentSubscription.tierId as any)?.price ? "orange" : "blue"
                 : "blue"
               }

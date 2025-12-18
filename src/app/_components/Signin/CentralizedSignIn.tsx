@@ -31,6 +31,7 @@ import { LoginLogo } from '@/app/_icons/login/LoginLogo';
 import { ThemeToggle } from '../ThemeToggle';
 import { routes } from '@/app/_routes/routes';
 import { useColorModeValue } from '@/components/ui/color-mode';
+import { useRouter } from 'next/navigation';
 
 type CentralizedSignInProps = {
   children?: React.ReactNode;
@@ -52,9 +53,25 @@ export const FullScreen: any = ({ children, w, onGoBack, hideGoBack = false, tit
   return (
     <Box
       layerStyle="section"
-      overflow="hidden"
+      overflowY="auto"
+      overflowX="hidden"
       h={'95vh'}
       m={{ md: 4, base: 0 }}
+      css={{
+        '&::-webkit-scrollbar': {
+          width: '8px',
+        },
+        '&::-webkit-scrollbar-track': {
+          background: 'transparent',
+        },
+        '&::-webkit-scrollbar-thumb': {
+          background: 'rgba(0, 0, 0, 0.2)',
+          borderRadius: '4px',
+        },
+        '&::-webkit-scrollbar-thumb:hover': {
+          background: 'rgba(0, 0, 0, 0.3)',
+        },
+      }}
       // flexDirection={{ base: 'column', md: 'row' }}
     >
       {/* <Logo /> */}
@@ -158,7 +175,7 @@ export const AdminAuthScreen: any = ({
   w,
 }: CentralizedSignInProps) => {
   const platform = useBreakpointValue({ md: 'desktop', base: 'mobile' });
-
+  const router = useRouter();
   // Theme-aware colors
   const pageBg = useColorModeValue(
     'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
@@ -217,7 +234,7 @@ export const AdminAuthScreen: any = ({
           <Center>
             <Box width={'70%'} mt={24} height={'80vh'}>
               <Box>
-                <Link href={routes.admin.login}>
+                <Link href={'/'}>
                   <Text as="a" color={'brand.main'} cursor={'pointer'}>
                     <AdminLoginLogo />
                   </Text>
@@ -260,7 +277,11 @@ export const AdminAuthScreen: any = ({
                   borderBottomRightRadius={0}
                 >
                   <CardBody p={{ md: '2rem', base: 4 }}>
-                    <HStack zIndex={99999999} alignItems={'flex-end'} w="100%" justifyContent={'flex-end'}>
+                    <HStack zIndex={99999999} alignItems={'center'} w="100%" justifyContent={'space-between'}>
+                      <IconButton onClick={() => {router.back()}}>
+                        <ArrowLeft />
+                        <Text ml={2}>Back</Text>
+                      </IconButton>
                       {/* Theme Toggle */}
                       <ThemeToggle />
                     </HStack>
@@ -311,7 +332,7 @@ export const AdminAuthScreen: any = ({
 
                     {children}
                   </CardBody>
-                  
+
                   <CardFooter p={0}>
                     <AuthFooter showThemeToggle={false} />
                   </CardFooter>

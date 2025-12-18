@@ -1,7 +1,8 @@
 'use client';
 
-import { Box, Button, Heading, Text, VStack } from '@chakra-ui/react';
+import { Box, Heading, Text, VStack } from '@chakra-ui/react';
 
+import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 
@@ -61,7 +62,7 @@ const InvalidAccess = () => {
         <Text fontSize="md" color="gray.600">
           This page requires certain information or a valid token to proceed. Please verify your access or try again.
         </Text>
-        <Button colorScheme="orange" onClick={handleRedirect}>
+        <Button variant="solid" colorPalette="orange" onClick={handleRedirect}>
           Return Home
         </Button>
       </VStack>

@@ -14,6 +14,7 @@ const ConsistentHeader = lazy(() =>
 );
 const QrScanner = lazy(() => import('../_components/Shared/QrScanner'));
 const Sidebar = lazy(() => import('./Menu'));
+const DraftTripHandler = lazy(() => import('../_components/Trips/DraftTripHandler').then((module) => ({ default: module.DraftTripHandler })));
 // Commented out - subscription not needed for now
 // const SubscriptionRequiredModal = lazy(() =>
 //   import('../_components/SubscriptionRequiredModal').then((module) => ({ default: module.SubscriptionRequiredModal }))
@@ -137,7 +138,7 @@ const MainLayout = ({ children }: any) => {
         <Box
           flex="1"
           mt={`${headerHeight + 16}px`}
-          px={{ md: 8, base: 0 }}
+          px={{ md: 8, base: 4}}
           overflow="auto"
           id="main-data"
           maxW={getMainContentWidth()}
@@ -169,6 +170,11 @@ const MainLayout = ({ children }: any) => {
       {/* <Suspense fallback={null}>
         <SubscriptionRequiredModal />
       </Suspense> */}
+
+      {/* Draft Trip Handler - Shows dialog for draft trips after signin */}
+      <Suspense fallback={null}>
+        <DraftTripHandler />
+      </Suspense>
     </Flex>
   );
 };

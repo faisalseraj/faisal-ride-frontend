@@ -168,7 +168,7 @@ const UploadPage = ({ handleFormSubmit, isLoading, single, onFileUploadComplete 
               <Wrap justifyContent={'center'} mt={4}>
                 <ButtonComponent
                   type="submit"
-                  colorScheme="blue"
+                  colorPalette="blue"
                   isLoading={isLoading}
                   onClick={(e) => handleFormSubmitIntenal(e)}
                   // disabled={availableNumberPlates?.length === 0}

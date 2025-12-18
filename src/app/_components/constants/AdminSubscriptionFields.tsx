@@ -65,7 +65,7 @@ export const adminSubscriptionFields = [
           };
 
           return (
-            <Badge colorScheme={getStatusColor(value)} variant="subtle">
+            <Badge colorPalette={getStatusColor(value)} variant="subtle">
               {value.toUpperCase()}
             </Badge>
           );
@@ -110,7 +110,7 @@ export const adminSubscriptionFields = [
         key: 'autoRenew',
         type: 'boolean',
         renderValue: (value: boolean) => (
-          <Badge colorScheme={value ? 'green' : 'gray'} variant="subtle">
+          <Badge colorPalette={value ? 'green' : 'gray'} variant="subtle">
             {value ? 'Yes' : 'No'}
           </Badge>
         ),
@@ -132,7 +132,7 @@ export const adminSubscriptionFields = [
         type: 'text',
         renderValue: (value: string, row: any) => (
           <VStack align="start" gap={1}>
-            <Badge colorScheme={value ? 'blue' : 'gray'} variant="subtle" fontSize="xs">
+            <Badge colorPalette={value ? 'blue' : 'gray'} variant="subtle" fontSize="xs">
               {value ? 'STRIPE' : 'MANUAL'}
             </Badge>
             {value && (
@@ -175,7 +175,7 @@ export const adminSubscriptionFields = [
                 aria-label="Edit subscription"
                 size="sm"
                 variant="ghost"
-                colorScheme="blue"
+                colorPalette="blue"
                 onClick={() => {
                   if (onEdit) {
                     onEdit(item._id);
@@ -189,7 +189,7 @@ export const adminSubscriptionFields = [
                   aria-label="Cancel subscription"
                   size="sm"
                   variant="ghost"
-                  colorScheme="orange"
+                  colorPalette="orange"
                   onClick={() => onCancel(item._id)}
                 >
                   <X size={14} />
@@ -199,7 +199,7 @@ export const adminSubscriptionFields = [
                 aria-label="Delete subscription"
                 size="sm"
                 variant="ghost"
-                colorScheme="red"
+                colorPalette="red"
                 onClick={() => onDelete(item._id)}
               >
                 <Trash2 size={14} />

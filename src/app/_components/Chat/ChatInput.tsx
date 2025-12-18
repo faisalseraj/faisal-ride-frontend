@@ -1,7 +1,8 @@
 'use client';
 
 import { ArrowRight, Paperclip, X } from 'lucide-react';
-import { Box, Button, Flex, HStack, IconButton, Input, Text, Textarea, VStack, useBreakpointValue } from '@chakra-ui/react';
+import { Box, Flex, HStack, IconButton, Input, Text, Textarea, VStack, useBreakpointValue } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import React, { useEffect, useRef, useState } from 'react';
 
 import { ChatMessage as ChatMessageType } from '../../_services/chat.service';
@@ -172,7 +173,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onReply, replyTo }) => {
               aria-label="Cancel reply"
               size="sm"
               variant="ghost"
-              colorScheme="blue"
+              colorPalette="blue"
               onClick={() => onReply?.(null)}
               ml={2}
             >
@@ -198,7 +199,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onReply, replyTo }) => {
               aria-label="Upload file"
               size={{ base: 'sm', md: 'md' }}
               variant="ghost"
-              colorScheme="gray"
+              colorPalette="gray"
               cursor="pointer"
               minW="auto"
             >
@@ -235,7 +236,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onReply, replyTo }) => {
               type="submit"
               aria-label="Send message"
               size={{ base: 'sm', md: 'md' }}
-              colorScheme="blue"
+              colorPalette="blue"
               disabled={!message.trim()}
               minW="40px"
               h="40px"

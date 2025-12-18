@@ -218,7 +218,7 @@ export const SubscriptionHeaderAlert = () => {
                 <ButtonComponent
                   size="xs"
                   variant="secondary"
-                  colorScheme="gray"
+                  colorPalette="gray"
                   onClick={handleDismiss}
                   _hover={{
                     bg: hoverBgColor,
@@ -292,7 +292,7 @@ export const SubscriptionHeaderAlert = () => {
                   <ButtonComponent
                     size="xs"
                     variant="outline"
-                    colorScheme={alertInfo.color}
+                    colorPalette={alertInfo.color}
                     onClick={handleManage}
                     loading={isSubscriptionLoading}
                     _hover={{
@@ -308,7 +308,7 @@ export const SubscriptionHeaderAlert = () => {
 
                 <ButtonComponent
                   size="xs"
-                  colorScheme={alertInfo.color}
+                  colorPalette={alertInfo.color}
                   onClick={handleSubscribe}
                   _hover={{
                     transform: 'translateY(-1px)',
@@ -323,7 +323,7 @@ export const SubscriptionHeaderAlert = () => {
                 <ButtonComponent
                   size="xs"
                   variant="secondary"
-                  colorScheme="gray"
+                  colorPalette="gray"
                   onClick={handleDismiss}
                   _hover={{
                     bg: hoverBgColor,

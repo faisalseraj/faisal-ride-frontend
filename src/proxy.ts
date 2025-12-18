@@ -145,12 +145,13 @@ export async function proxy(request: NextRequest) {
   }
 
   const token = request.cookies.get('token');
-  
+    console.log("herexxx", )
   // Redirect authenticated users away from auth pages
   if (pathname.startsWith('/auth/signin') && token) {
     // Get the redirectTo parameter from the URL
     const redirectTo = request.nextUrl.searchParams.get('redirectTo');
     let redirectUrl = '/dashboard'; // Default to dashboard
+    console.log("hereyyyy", redirectTo)
     
     if (redirectTo) {
       // If there's a specific redirect URL, use it

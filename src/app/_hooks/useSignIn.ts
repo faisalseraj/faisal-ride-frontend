@@ -104,7 +104,7 @@ export const useSignIn = () => {
   //   }
   // };
 
-  const setTokensInCookie = async (user: IUserWithTokens | null) => {
+  const setTokensInCookie = async (user: IUserWithTokens | null, processDrafts = false) => {
     if (!user?.tokens && user?.message) {
       showToast(user?.message);
     } else {
@@ -122,8 +122,21 @@ export const useSignIn = () => {
           )
         );
         queryClient.setQueryData(['self'], user.user);
+        
         setTimeout(async () => {
-          await redirectToHome(user.user);
+          // Process draft booking if exists (draft trips are handled by DraftTripHandler component)
+          // This will redirect to trip page if booking draft exists, otherwise redirects to home
+          let bookingProcessed = false;
+          if (user.user?.id && processDrafts) {
+            const { processDraftBooking } = await import('../_utils/processDraftBookings');
+            bookingProcessed = await processDraftBooking(user.user.id);
+          }
+          
+          // If booking was processed, it will redirect internally, otherwise redirect to home
+          // Draft trips will be shown via DraftTripHandler component dialog
+          if (!bookingProcessed) {
+            await redirectToHome(user.user);
+          }
         }, 500);
       }
     }
@@ -169,8 +182,13 @@ export const useSignIn = () => {
       password,
       preferredLanguage: 'english',
     });
+    
+    // Check if user has a draft trip to process
+    const { getDraftTrip } = await import('../_utils/processDraftTrips');
+    const hasDraftTrip = getDraftTrip() !== null;
+    
     // setTokensInStorage(user);
-    setTokensInCookie(user);
+    setTokensInCookie(user, hasDraftTrip);
     return user;
   };
 

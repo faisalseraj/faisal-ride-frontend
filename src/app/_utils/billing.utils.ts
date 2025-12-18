@@ -2,6 +2,8 @@
  * Utility functions for billing and subscription management
  */
 
+import { getCurrency } from './currency';
+
 export type BillingInterval = 'day' | 'week' | 'month' | 'year';
 
 /**
@@ -33,7 +35,7 @@ export const formatBillingIntervalWithPer = (interval: BillingInterval): string 
  * Formats price with billing interval
  */
 export const formatPriceWithInterval = (price: number, interval: BillingInterval): string => {
-  return `$${price}/${formatBillingInterval(interval)}`;
+  return `${getCurrency()}${price}/${formatBillingInterval(interval)}`;
 };
 
 /**

@@ -343,7 +343,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
                     aria-label="Save name"
                     size="sm"
                     variant="ghost"
-                    colorScheme="green"
+                    colorPalette="green"
                     onClick={handleSaveName}
                   >
                     <Edit2 size={14} />
@@ -352,7 +352,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
                     aria-label="Cancel edit"
                     size="sm"
                     variant="ghost"
-                    colorScheme="red"
+                    colorPalette="red"
                     onClick={handleCancelEdit}
                   >
                     <X size={14} />
@@ -377,7 +377,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
                       aria-label="Edit group name"
                       size="sm"
                       variant="ghost"
-                      colorScheme="gray"
+                      colorPalette="gray"
                       onClick={handleEditName}
                     >
                       <Edit2 size={14} />
@@ -387,7 +387,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
               )}
               <HStack gap={2} flexWrap="wrap">
                 <Badge
-                  colorScheme={
+                  colorPalette={
                     currentRoom.type === 'direct' 
                       ? 'blue'
                       : currentRoom.type === 'group'
@@ -416,7 +416,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
               aria-label="Room settings"
               size="sm"
               variant="ghost"
-              colorScheme="gray"
+              colorPalette="gray"
             >
               <Settings size={16} />
             </IconButton>
@@ -424,7 +424,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ roomId, onBack }) => {
               aria-label="Room info"
               size="sm"
               variant="ghost"
-              colorScheme="gray"
+              colorPalette="gray"
             >
               <Info size={16} />
             </IconButton>

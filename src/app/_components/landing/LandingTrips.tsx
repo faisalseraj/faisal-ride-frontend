@@ -1,54 +1,111 @@
 'use client';
 
-import { ArrowRight, Calendar, Clock, DollarSign, MapPin, Users } from 'lucide-react';
-import { Badge, Box, Button, Card, CardBody, CardHeader, Center, Flex, HStack, Heading, Icon, SimpleGrid, Spinner, Text, VStack } from '@chakra-ui/react';
+import { ArrowRight, Calendar, Clock, MapPin, Plus, Users } from 'lucide-react';
+import {
+  Badge,
+  Box,
+  Button,
+  Center,
+  Flex,
+  HStack,
+  Heading,
+  SimpleGrid,
+  Spinner,
+  Text,
+  VStack,
+  Grid,
+} from '@chakra-ui/react';
 import { ITrip, searchTrips } from '@/app/_services/trips.service';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import Link from 'next/link';
 import { format } from 'date-fns';
-import { useColorModeValue } from '@chakra-ui/react';
+import { useColorModeValue } from '@/components/ui/color-mode';
+import { useSocketContext } from '@/app/_context/SocketContext';
+import { TripCard } from '../Trips/TripCard';
 
 export function LandingTrips() {
   const [trips, setTrips] = useState<ITrip[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { socket } = useSocketContext();
 
   const bgColor = useColorModeValue('gray.50', 'gray.900');
   const cardBg = useColorModeValue('white', 'gray.800');
   const accentColor = useColorModeValue('secondary.500', 'secondary.400');
   const textColor = useColorModeValue('gray.600', 'gray.300');
   const headingColor = useColorModeValue('gray.800', 'white');
+  const ctaBg = useColorModeValue('teal.500', 'teal.600');
 
-  useEffect(() => {
-    const fetchTrips = async () => {
-      try {
-        setLoading(true);
-        // Fetch upcoming trips (next 7 days)
-        const today = new Date();
-        const nextWeek = new Date(today);
-        nextWeek.setDate(today.getDate() + 7);
-        
-        const tripsData = await searchTrips({
+  const fetchTrips = useCallback(async () => {
+    try {
+      setLoading(true);
+      // Fetch upcoming trips (next 7 days), sorted by createdAt desc to show newest first
+      const today = new Date();
+      const nextWeek = new Date(today);
+      nextWeek.setDate(today.getDate() + 7);
+
+      const tripsData = await searchTrips(
+        {
           departureDateFrom: today.toISOString(),
           departureDateTo: nextWeek.toISOString(),
           limit: 6,
-          sortBy: 'departureDate',
-          sortOrder: 'asc',
-        }, true); // Public access for landing page
-        setTrips(tripsData || []);
-        setError(null);
-      } catch (err: any) {
-        console.error('Error fetching trips:', err);
-        setError(err.message || 'Failed to load trips');
-        setTrips([]);
-      } finally {
-        setLoading(false);
-      }
+          sortBy: 'createdAt',
+          sortOrder: 'desc',
+        },
+        true
+      ); // Public access for landing page
+      setTrips(tripsData || []);
+      setError(null);
+    } catch (err: any) {
+      console.error('Error fetching trips:', err);
+      setError(err.message || 'Failed to load trips');
+      setTrips([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchTrips();
+  }, [fetchTrips]);
+
+  // Socket listener for real-time trip updates
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleTripCreated = (data: { trip: ITrip }) => {
+      console.log('🚗 New trip created:', data.trip);
+      // Add the new trip to the beginning of the list
+      setTrips((prev) => {
+        // Avoid duplicates
+        const exists = prev.some((t) => t.id === data.trip.id);
+        if (exists) return prev;
+        // Add to beginning and limit to 6
+        return [data.trip, ...prev].slice(0, 6);
+      });
     };
 
-    fetchTrips();
-  }, []);
+    const handleTripUpdated = (data: { trip: ITrip }) => {
+      console.log('🚗 Trip updated:', data.trip);
+      setTrips((prev) => prev.map((t) => (t.id === data.trip.id ? data.trip : t)));
+    };
+
+    const handleTripDeleted = (data: { tripId: string }) => {
+      console.log('🚗 Trip deleted:', data.tripId);
+      setTrips((prev) => prev.filter((t) => t.id !== data.tripId));
+    };
+
+    socket.on('tripCreated', handleTripCreated);
+    socket.on('tripUpdated', handleTripUpdated);
+    socket.on('tripDeleted', handleTripDeleted);
+
+    return () => {
+      socket.off('tripCreated', handleTripCreated);
+      socket.off('tripUpdated', handleTripUpdated);
+      socket.off('tripDeleted', handleTripDeleted);
+    };
+  }, [socket]);
 
   const formatDate = (dateString: string) => {
     try {
@@ -82,18 +139,37 @@ export function LandingTrips() {
   return (
     <Box as="section" py={20} bg={bgColor} id="trips">
       <Box maxW="7xl" mx="auto" px={{ base: 4, md: 8 }}>
-        <VStack spacing={6} mb={12} textAlign="center">
-          <Heading
-            as="h2"
-            size="2xl"
-            color={headingColor}
-            fontWeight="bold"
-          >
+        <VStack gap={6} mb={12} textAlign="center">
+          <Heading as="h2" size="2xl" color={headingColor} fontWeight="bold">
             Upcoming Rides
           </Heading>
           <Text fontSize="lg" color={textColor} maxW="2xl">
             Browse available carpooling trips and find your perfect ride. Join fellow travelers on their journey.
           </Text>
+
+          {/* Schedule Trip CTA */}
+          <Link href="/schedule-trip">
+            <Button
+              size="lg"
+              bg={ctaBg}
+              color="white"
+              px={8}
+              py={6}
+              fontSize="lg"
+              fontWeight="bold"
+              borderRadius="full"
+              boxShadow="lg"
+              _hover={{
+                transform: 'translateY(-2px)',
+                boxShadow: 'xl',
+                bg: 'teal.600',
+              }}
+              transition="all 0.2s"
+            >
+              <Plus size={20} />
+              <Text ml={2}>Schedule Your Trip</Text>
+            </Button>
+          </Link>
         </VStack>
 
         {loading ? (
@@ -106,137 +182,56 @@ export function LandingTrips() {
           </Center>
         ) : trips.length === 0 ? (
           <Center py={12}>
-            <VStack spacing={4}>
-              <Text color={textColor} fontSize="lg">
-                No upcoming trips available at the moment.
-              </Text>
-              <Text color={textColor}>
-                Be the first to schedule a trip!
-              </Text>
+            <VStack gap={6}>
+              <Box p={8} borderRadius="2xl" bg={cardBg} textAlign="center" maxW="400px">
+                <Text fontSize="4xl" mb={4}>
+                  🚗
+                </Text>
+                <Text color={headingColor} fontSize="lg" fontWeight="600" mb={2}>
+                  No upcoming trips available
+                </Text>
+                <Text color={textColor} mb={6}>
+                  Be the first to schedule a trip and find travel companions!
+                </Text>
+                <Link href="/schedule-trip">
+                  <Button colorPalette="teal" size="lg">
+                    <Plus size={18} />
+                    <Text ml={2}>Schedule Your Trip</Text>
+                  </Button>
+                </Link>
+              </Box>
             </VStack>
           </Center>
         ) : (
           <>
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6} mb={8}>
+            <Grid
+              templateColumns={{
+                base: '1fr',
+                md: 'repeat(2, 1fr)',
+                lg: 'repeat(3, 1fr)',
+              }}
+              gap={4}
+            >
               {trips.map((trip) => (
-                <Card
-                  key={trip._id}
-                  bg={cardBg}
-                  borderRadius="lg"
-                  boxShadow="md"
-                  _hover={{ boxShadow: 'xl', transform: 'translateY(-2px)' }}
-                  transition="all 0.3s"
-                >
-                  <CardHeader>
-                    <Flex justify="space-between" align="start" mb={2}>
-                      <VStack align="start" spacing={1}>
-                        <HStack>
-                          <Badge
-                            colorScheme={
-                              trip.status === 'scheduled'
-                                ? 'green'
-                                : trip.status === 'active'
-                                ? 'blue'
-                                : 'gray'
-                            }
-                          >
-                            {trip.status}
-                          </Badge>
-                          {trip.availableSeats > 0 && (
-                            <Badge colorScheme="teal">
-                              {trip.availableSeats} seat{trip.availableSeats !== 1 ? 's' : ''} available
-                            </Badge>
-                          )}
-                        </HStack>
-                        <Text fontSize="sm" color={textColor}>
-                          by {getDriverName(trip)}
-                        </Text>
-                      </VStack>
-                    </Flex>
-                  </CardHeader>
-                  <CardBody pt={0}>
-                    <VStack align="stretch" spacing={4}>
-                      {/* Route */}
-                      <VStack align="stretch" spacing={2}>
-                        <HStack>
-                          <Icon as={MapPin} color={accentColor} boxSize={4} />
-                          <Text fontSize="sm" fontWeight="medium" color={headingColor} isTruncated>
-                            {trip.origin.address}
-                          </Text>
-                        </HStack>
-                        <Box pl={6} borderLeft="2px solid" borderColor="gray.200">
-                          <HStack>
-                            <Icon as={ArrowRight} color={textColor} boxSize={4} />
-                            <Text fontSize="sm" fontWeight="medium" color={headingColor} isTruncated>
-                              {trip.destination.address}
-                            </Text>
-                          </HStack>
-                        </Box>
-                      </VStack>
-
-                      {/* Date & Time */}
-                      <HStack spacing={4} flexWrap="wrap">
-                        <HStack>
-                          <Icon as={Calendar} color={accentColor} boxSize={4} />
-                          <Text fontSize="sm" color={textColor}>
-                            {formatDate(trip.departureDate)}
-                          </Text>
-                        </HStack>
-                        <HStack>
-                          <Icon as={Clock} color={accentColor} boxSize={4} />
-                          <Text fontSize="sm" color={textColor}>
-                            {formatTime(trip.departureTime)}
-                          </Text>
-                        </HStack>
-                      </HStack>
-
-                      {/* Seats & Price */}
-                      <HStack justify="space-between" pt={2} borderTop="1px solid" borderColor="gray.200">
-                        <HStack>
-                          <Icon as={Users} color={accentColor} boxSize={4} />
-                          <Text fontSize="sm" color={textColor}>
-                            {trip.totalSeats} seats
-                          </Text>
-                        </HStack>
-                        <HStack>
-                          <Icon as={DollarSign} color={accentColor} boxSize={4} />
-                          <Text fontSize="lg" fontWeight="bold" color={accentColor}>
-                            ${trip.pricePerSeat}
-                          </Text>
-                          <Text fontSize="sm" color={textColor}>
-                            /seat
-                          </Text>
-                        </HStack>
-                      </HStack>
-
-                      {/* View Details Button */}
-                      <Button
-                        as={Link}
-                        href={trip._id ? `/trips/${trip._id}` : '/auth/signin'}
-                        colorScheme="secondary"
-                        size="sm"
-                        width="full"
-                        mt={2}
-                      >
-                        {trip._id ? 'View Details' : 'Sign In to View'}
-                      </Button>
-                    </VStack>
-                  </CardBody>
-                </Card>
+                <TripCard key={trip.id} trip={trip} />
               ))}
-            </SimpleGrid>
+            </Grid>
 
             {/* View All Trips Button */}
             <Center>
-              <Button
-                as={Link}
-                href="/auth/signin"
-                size="lg"
-                colorScheme="secondary"
-                variant="outline"
-              >
-                Sign In to View All Trips
-              </Button>
+              <Flex gap={4} flexWrap="wrap" justify="center">
+                <Link href="/auth/signin">
+                  <Button size="lg" colorPalette="teal" variant="outline">
+                    Sign In to View All Trips
+                  </Button>
+                </Link>
+                <Link href="/schedule-trip">
+                  <Button size="lg" colorPalette="teal">
+                    <Plus size={18} />
+                    <Text ml={2}>Offer a Ride</Text>
+                  </Button>
+                </Link>
+              </Flex>
             </Center>
           </>
         )}

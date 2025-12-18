@@ -12,9 +12,9 @@ import SocketProvider from '../_context/SocketContext';
 import { Suspense } from 'react';
 import { ThemeInitializer } from './ThemeInitializer';
 import { Toaster } from '@/components/ui/toaster';
-import { TowRequestAssignmentProvider } from '../_context/TowRequestAssignmentContext';
-import { useEffect } from 'react';
+import { TripSocketDebugger } from './TripSocketDebugger';
 import { usePushNotifications } from '../_hooks/usePushNotifications';
+import { BookingRequestManager } from './Trips/BookingRequestManager';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -42,15 +42,15 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
             <ApiFailureProvider>
               <SocketProvider>
                 <ChatProvider>
-                  <TowRequestAssignmentProvider>
                     <EnhancedServerStatusProvider>
                       <Toaster />
                       <ServiceWorkerProvider />
                       {/* <SocketDebugger /> */}
+                      {/* <TripSocketDebugger /> */}
+                      <BookingRequestManager />
                       <PushNotificationInitializer />
                       {children}
                     </EnhancedServerStatusProvider>
-                  </TowRequestAssignmentProvider>
                 </ChatProvider>
               </SocketProvider>
             </ApiFailureProvider>

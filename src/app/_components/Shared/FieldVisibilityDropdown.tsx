@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Button, Menu, Text, VStack, useBreakpointValue } from '@chakra-ui/react';
+import { Box, Menu, Text, VStack, useBreakpointValue } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { ChevronUp, ClosedCaptionIcon, Cross, Settings } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -158,7 +159,7 @@ export const FieldVisibilityDropdown = memo<FieldVisibilityDropdownProps>(({ fie
             }}
             size={{ base: 'xs', md: 'sm' }}
             variant="outline"
-            colorScheme="gray"
+            colorPalette="gray"
             _hover={{ bg: hoverBg }}
             _active={{ bg: hoverBg }}
             minW={{ base: 'auto', md: '120px' }}

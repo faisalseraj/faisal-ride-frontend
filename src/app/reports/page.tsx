@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Button, Card, HStack, Heading, Spinner, Text, VStack } from '@chakra-ui/react';
+import { Box, Card, HStack, Heading, Spinner, Text, VStack } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import { Download, FileText, Mail } from 'lucide-react';
 import { ReportSpan, generateAdminReport, generateCompanyReport } from '@/app/_services/report.service';
 
@@ -126,7 +127,7 @@ export default function ReportsPage() {
               isLoading={isPending}
               loadingText="Generating Report..."
               leftIcon={isPending ? <Spinner size="sm" /> : <Download size={20} />}
-              colorScheme="blue"
+              colorPalette="blue"
               size="lg"
               width="full"
               disabled={isPending}

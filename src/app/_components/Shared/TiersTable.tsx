@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Button, Card, CardBody, CardHeader, Flex, Heading, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Box, Card, CardBody, CardHeader, Flex, Heading, Text, VStack, useDisclosure } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
 import DialogComponent, { MainFooter } from '@/components/Modal/DialogComponent';
 import { ITier, createTier, deleteTier, getAllTiers, hardDeleteTier, updateTier } from '@/app/_services/tiers.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -208,7 +209,7 @@ export const TiersTable = () => {
               </Heading>
               <Text color={textColor}>Manage subscription tiers and pricing plans</Text>
             </VStack>
-            <ButtonComponent colorScheme="blue" onClick={handleCreateTier} loading={createMutation.isPending}>
+            <ButtonComponent colorPalette="blue" onClick={handleCreateTier} loading={createMutation.isPending}>
               <Plus size={20} style={{ marginRight: '8px' }} />
               Add Tier
             </ButtonComponent>
@@ -228,7 +229,7 @@ export const TiersTable = () => {
                 <Text color={textColor} fontSize="lg">
                   No tiers found
                 </Text>
-                <ButtonComponent colorScheme="blue" onClick={handleCreateTier}>
+                <ButtonComponent colorPalette="blue" onClick={handleCreateTier}>
                   <Plus size={20} style={{ marginRight: '8px' }} />
                   Create First Tier
                 </ButtonComponent>
@@ -282,7 +283,7 @@ export const TiersTable = () => {
             Cancel
           </ButtonComponent>
           <ButtonComponent
-            colorScheme="orange"
+            colorPalette="orange"
             onClick={handleConfirmDelete}
             loading={deleteMutation.isPending}
             loadingText="Deleting..."
@@ -325,7 +326,7 @@ export const TiersTable = () => {
             Cancel
           </ButtonComponent>
           <ButtonComponent
-            colorScheme="red"
+            colorPalette="red"
             onClick={handleConfirmHardDelete}
             loading={hardDeleteMutation.isPending}
             loadingText="Permanently Deleting..."

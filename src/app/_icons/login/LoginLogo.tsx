@@ -4,7 +4,7 @@ import { logoURL } from './Admin';
 export const LoginLogo = () => {
   return (
     <Image
-      src={`${logoURL('Loginlogo.svg')}`}
+      src={`${logoURL('faisal_ride_logo_3.svg')}`}
       alt="bottom"
       width={{ md: '420px', base: '200px' }}
       height={{ md: '180px', base: '85px' }}

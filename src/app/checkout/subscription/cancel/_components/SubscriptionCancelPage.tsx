@@ -112,7 +112,7 @@ export const SubscriptionCancelPage = () => {
           {/* Action Buttons */}
           <VStack gap={4} w="full" maxW="400px">
             <ButtonComponent
-              colorScheme="blue"
+              colorPalette="blue"
               size="lg"
               onClick={handleTryAgain}
               w="full"
@@ -165,7 +165,7 @@ export const SubscriptionCancelPage = () => {
               </Text>
               <ButtonComponent
                 variant="outline"
-                colorScheme="blue"
+                colorPalette="blue"
                 onClick={() => router.push('/auth/contact-support')}
                 size="sm"
               >
